@@ -1,0 +1,33 @@
+{
+  "revision_lock": "external\\atml-pa4-datasets\\data\\local_source_revisions.json",
+  "models": {
+    "model_base": {
+      "repo": "Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "local_path": "C:\\Users\\afifh\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-1.5B\\snapshots\\8faed761d45a263340a0528343f099c05c9a4323",
+      "size_bytes": 3098955511,
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "vocab_size": 151665
+    },
+    "model_target": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "local_path": "C:\\Users\\afifh\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-1.5B-Instruct\\snapshots\\989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "size_bytes": 3098955668,
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "vocab_size": 151665
+    },
+    "model_draft": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "local_path": "C:\\Users\\afifh\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\7ae557604adf67be50417f59c2c2f167def9a775",
+      "size_bytes": 999586347,
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "vocab_size": 151665
+    }
+  },
+  "target_draft_tokenizer_agreement": {
+    "token_ids": true,
+    "chat_template": true
+  }
+}

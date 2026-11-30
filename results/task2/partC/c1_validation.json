@@ -1,0 +1,53 @@
+{
+  "prompt": "KV-4096-end-8-09",
+  "L_context": 5200,
+  "L_total": 5233,
+  "split_prefill_vs_full_max_abs_logit_diff": 0.109375,
+  "retain_100pct_generation_identical": true,
+  "retain_100pct_teacher_forced_max_abs_logprob_diff": 0.0,
+  "eviction_check_prompt": "KV-2048-start-0-00",
+  "eviction_vs_suffix_masked_full_max_abs_logit_diff": 0.10546875,
+  "eviction_vs_suffix_masked_argmax_equal_all_positions": true,
+  "all_logits_finite": true,
+  "question_score_attention_reconstruction": {
+    "layer0": {
+      "max_abs_diff_vs_sdpa_output": 0.001953125,
+      "ref_max_abs": 5.00390625
+    },
+    "layer14": {
+      "max_abs_diff_vs_sdpa_output": 0.001953125,
+      "ref_max_abs": 6.9375
+    },
+    "layer27": {
+      "max_abs_diff_vs_sdpa_output": 0.03125,
+      "ref_max_abs": 69.1875
+    }
+  },
+  "int4_layer0_K_bytes_measured": 754688,
+  "int4_layer0_K_bytes_formula": 754688,
+  "sdpa": {
+    "flash_available": false,
+    "flash_enabled": true,
+    "mem_efficient_enabled": true,
+    "math_enabled": true,
+    "cudnn_enabled": true
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

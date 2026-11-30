@@ -1,0 +1,1 @@
+Superseded 2026-11-26: Task 2C run whose prefill computed logits for every context position (unused), so prefill time and peak memory at ~5.2k-token contexts exceeded 8 GB and spilled to shared memory (peak 10.15 GB). Accuracy/NLL/KL are expected to be unchanged; c1_validation.json here also contains the corrected eviction check.

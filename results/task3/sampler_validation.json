@@ -1,0 +1,900 @@
+{
+  "toy": {
+    "target_P": [
+      [
+        0.6,
+        0.3,
+        0.1
+      ],
+      [
+        0.2,
+        0.5,
+        0.3
+      ],
+      [
+        0.3,
+        0.2,
+        0.5
+      ],
+      [
+        0.5,
+        0.3,
+        0.2
+      ]
+    ],
+    "draft_Q": [
+      [
+        0.2,
+        0.2,
+        0.6
+      ],
+      [
+        0.6,
+        0.2,
+        0.2
+      ],
+      [
+        0.2,
+        0.6,
+        0.2
+      ],
+      [
+        0.2,
+        0.2,
+        0.6
+      ]
+    ],
+    "start_symbol": 3,
+    "alpha": 0.01,
+    "conditions": {
+      "correct_gamma1": {
+        "gamma": 1,
+        "n": 100000,
+        "residual_mode": "residual",
+        "eos": null,
+        "chi2": 37.976470370370386,
+        "p_value": 0.060866608155293385,
+        "df": 26,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 0.5709592521178115,
+        "rounds": 218858,
+        "bonus_rounds": 124959,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.18102
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.08865
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.03113
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.03042
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.07543
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.04559
+          },
+          "020": {
+            "exact": 0.015,
+            "empirical": 0.01506
+          },
+          "021": {
+            "exact": 0.010000000000000002,
+            "empirical": 0.00994
+          },
+          "022": {
+            "exact": 0.025,
+            "empirical": 0.02531
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.03518
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.01713
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.00665
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.03033
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.07518
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.04513
+          },
+          "120": {
+            "exact": 0.027,
+            "empirical": 0.02663
+          },
+          "121": {
+            "exact": 0.018,
+            "empirical": 0.01757
+          },
+          "122": {
+            "exact": 0.045,
+            "empirical": 0.0441
+          },
+          "200": {
+            "exact": 0.036,
+            "empirical": 0.03651
+          },
+          "201": {
+            "exact": 0.018,
+            "empirical": 0.01783
+          },
+          "202": {
+            "exact": 0.006,
+            "empirical": 0.0056
+          },
+          "210": {
+            "exact": 0.008000000000000002,
+            "empirical": 0.00772
+          },
+          "211": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.01894
+          },
+          "212": {
+            "exact": 0.012000000000000002,
+            "empirical": 0.01183
+          },
+          "220": {
+            "exact": 0.03,
+            "empirical": 0.03064
+          },
+          "221": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.02025
+          },
+          "222": {
+            "exact": 0.05,
+            "empirical": 0.05023
+          }
+        }
+      },
+      "correct_gamma2": {
+        "gamma": 2,
+        "n": 100000,
+        "residual_mode": "residual",
+        "eos": null,
+        "chi2": 43.04232222222231,
+        "p_value": 0.019116673008753998,
+        "df": 26,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 0.5704676272525488,
+        "rounds": 184856,
+        "bonus_rounds": 70682,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.17991
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.08845
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.03039
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.03033
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.07389
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.04639
+          },
+          "020": {
+            "exact": 0.015,
+            "empirical": 0.01582
+          },
+          "021": {
+            "exact": 0.010000000000000002,
+            "empirical": 0.00975
+          },
+          "022": {
+            "exact": 0.025,
+            "empirical": 0.0265
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.03641
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.01809
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.00621
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.02954
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.07415
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.04442
+          },
+          "120": {
+            "exact": 0.027,
+            "empirical": 0.02793
+          },
+          "121": {
+            "exact": 0.018,
+            "empirical": 0.01787
+          },
+          "122": {
+            "exact": 0.045,
+            "empirical": 0.04349
+          },
+          "200": {
+            "exact": 0.036,
+            "empirical": 0.03709
+          },
+          "201": {
+            "exact": 0.018,
+            "empirical": 0.0183
+          },
+          "202": {
+            "exact": 0.006,
+            "empirical": 0.00593
+          },
+          "210": {
+            "exact": 0.008000000000000002,
+            "empirical": 0.00774
+          },
+          "211": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.01994
+          },
+          "212": {
+            "exact": 0.012000000000000002,
+            "empirical": 0.01145
+          },
+          "220": {
+            "exact": 0.03,
+            "empirical": 0.02985
+          },
+          "221": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.02013
+          },
+          "222": {
+            "exact": 0.05,
+            "empirical": 0.05003
+          }
+        }
+      },
+      "correct_gamma4_truncation": {
+        "gamma": 4,
+        "n": 100000,
+        "residual_mode": "residual",
+        "eos": null,
+        "chi2": 42.8422148148149,
+        "p_value": 0.02006594673174411,
+        "df": 26,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 0.5693833333333334,
+        "rounds": 184958,
+        "bonus_rounds": 55773,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.18076
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.09088
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.03028
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.0288
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.07452
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.04505
+          },
+          "020": {
+            "exact": 0.015,
+            "empirical": 0.01502
+          },
+          "021": {
+            "exact": 0.010000000000000002,
+            "empirical": 0.00993
+          },
+          "022": {
+            "exact": 0.025,
+            "empirical": 0.02483
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.0365
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.01772
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.00616
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.0293
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.07574
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.04556
+          },
+          "120": {
+            "exact": 0.027,
+            "empirical": 0.02783
+          },
+          "121": {
+            "exact": 0.018,
+            "empirical": 0.01863
+          },
+          "122": {
+            "exact": 0.045,
+            "empirical": 0.04331
+          },
+          "200": {
+            "exact": 0.036,
+            "empirical": 0.03703
+          },
+          "201": {
+            "exact": 0.018,
+            "empirical": 0.01795
+          },
+          "202": {
+            "exact": 0.006,
+            "empirical": 0.00656
+          },
+          "210": {
+            "exact": 0.008000000000000002,
+            "empirical": 0.00842
+          },
+          "211": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.0196
+          },
+          "212": {
+            "exact": 0.012000000000000002,
+            "empirical": 0.01167
+          },
+          "220": {
+            "exact": 0.03,
+            "empirical": 0.02866
+          },
+          "221": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.01932
+          },
+          "222": {
+            "exact": 0.05,
+            "empirical": 0.04997
+          }
+        }
+      },
+      "draft_equals_target_gamma2": {
+        "gamma": 2,
+        "n": 100000,
+        "residual_mode": "residual",
+        "eos": null,
+        "chi2": 25.47158703703706,
+        "p_value": 0.4924241394189195,
+        "df": 26,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 1.0,
+        "rounds": 100000,
+        "bonus_rounds": 100000,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.18014
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.08889
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.03026
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.02995
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.07681
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.04537
+          },
+          "020": {
+            "exact": 0.015,
+            "empirical": 0.01506
+          },
+          "021": {
+            "exact": 0.010000000000000002,
+            "empirical": 0.00989
+          },
+          "022": {
+            "exact": 0.025,
+            "empirical": 0.0253
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.0351
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.01797
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.00613
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.03113
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.07382
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.04549
+          },
+          "120": {
+            "exact": 0.027,
+            "empirical": 0.0262
+          },
+          "121": {
+            "exact": 0.018,
+            "empirical": 0.01829
+          },
+          "122": {
+            "exact": 0.045,
+            "empirical": 0.04557
+          },
+          "200": {
+            "exact": 0.036,
+            "empirical": 0.03614
+          },
+          "201": {
+            "exact": 0.018,
+            "empirical": 0.01788
+          },
+          "202": {
+            "exact": 0.006,
+            "empirical": 0.00572
+          },
+          "210": {
+            "exact": 0.008000000000000002,
+            "empirical": 0.00815
+          },
+          "211": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.02019
+          },
+          "212": {
+            "exact": 0.012000000000000002,
+            "empirical": 0.01176
+          },
+          "220": {
+            "exact": 0.03,
+            "empirical": 0.02983
+          },
+          "221": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.01918
+          },
+          "222": {
+            "exact": 0.05,
+            "empirical": 0.04978
+          }
+        }
+      },
+      "correct_gamma2_eos2": {
+        "gamma": 2,
+        "n": 100000,
+        "residual_mode": "residual",
+        "eos": 2,
+        "chi2": 25.12713888888885,
+        "p_value": 0.03333279551092461,
+        "df": 14,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 0.5644840708926824,
+        "rounds": 174268,
+        "bonus_rounds": 35786,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.18171
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.09045
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.03053
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.02916
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.07463
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.0451
+          },
+          "02": {
+            "exact": 0.05,
+            "empirical": 0.05078
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.03469
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.01762
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.00628
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.02894
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.07596
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.04478
+          },
+          "12": {
+            "exact": 0.09,
+            "empirical": 0.0878
+          },
+          "2": {
+            "exact": 0.2,
+            "empirical": 0.20157
+          }
+        }
+      },
+      "WRONG_residual_is_p_gamma2": {
+        "gamma": 2,
+        "n": 100000,
+        "residual_mode": "p",
+        "eos": null,
+        "chi2": 13160.762088888885,
+        "p_value": 0.0,
+        "df": 26,
+        "min_expected": 600.0,
+        "unexpected_outcomes": {},
+        "acceptance_examined": 0.5752306587078598,
+        "rounds": 183928,
+        "bonus_rounds": 70995,
+        "joint": {
+          "000": {
+            "exact": 0.18,
+            "empirical": 0.10403
+          },
+          "001": {
+            "exact": 0.09,
+            "empirical": 0.06817
+          },
+          "002": {
+            "exact": 0.03,
+            "empirical": 0.028
+          },
+          "010": {
+            "exact": 0.03,
+            "empirical": 0.03499
+          },
+          "011": {
+            "exact": 0.075,
+            "empirical": 0.06016
+          },
+          "012": {
+            "exact": 0.045,
+            "empirical": 0.04491
+          },
+          "020": {
+            "exact": 0.015,
+            "empirical": 0.01834
+          },
+          "021": {
+            "exact": 0.010000000000000002,
+            "empirical": 0.01451
+          },
+          "022": {
+            "exact": 0.025,
+            "empirical": 0.02589
+          },
+          "100": {
+            "exact": 0.036,
+            "empirical": 0.04983
+          },
+          "101": {
+            "exact": 0.018,
+            "empirical": 0.02971
+          },
+          "102": {
+            "exact": 0.006,
+            "empirical": 0.01137
+          },
+          "110": {
+            "exact": 0.03,
+            "empirical": 0.03338
+          },
+          "111": {
+            "exact": 0.075,
+            "empirical": 0.05527
+          },
+          "112": {
+            "exact": 0.045,
+            "empirical": 0.0394
+          },
+          "120": {
+            "exact": 0.027,
+            "empirical": 0.03162
+          },
+          "121": {
+            "exact": 0.018,
+            "empirical": 0.02536
+          },
+          "122": {
+            "exact": 0.045,
+            "empirical": 0.04481
+          },
+          "200": {
+            "exact": 0.036,
+            "empirical": 0.04857
+          },
+          "201": {
+            "exact": 0.018,
+            "empirical": 0.02913
+          },
+          "202": {
+            "exact": 0.006,
+            "empirical": 0.01166
+          },
+          "210": {
+            "exact": 0.008000000000000002,
+            "empirical": 0.01848
+          },
+          "211": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.0349
+          },
+          "212": {
+            "exact": 0.012000000000000002,
+            "empirical": 0.025
+          },
+          "220": {
+            "exact": 0.03,
+            "empirical": 0.03504
+          },
+          "221": {
+            "exact": 0.020000000000000004,
+            "empirical": 0.02819
+          },
+          "222": {
+            "exact": 0.05,
+            "empirical": 0.04928
+          }
+        }
+      }
+    },
+    "checks": {
+      "correct_not_rejected": true,
+      "wrong_rejected": true,
+      "min_expected_ge_10": true,
+      "fully_accepted_rounds_when_q_equals_p": true,
+      "no_impossible_outcomes": true
+    },
+    "seconds": 420.3568482999981
+  },
+  "real_models": {
+    "split_prefill_max_abs_prob_diff": 0.004113614559173584,
+    "gamma2": {
+      "target_cache_len_ok": true,
+      "draft_cache_len_ok": true,
+      "target_next_prob_max_abs_diff_vs_fresh": 0.0,
+      "draft_next_prob_max_abs_diff_vs_fresh": 8.344650268554688e-07,
+      "stats": {
+        "rounds": 19,
+        "proposed": 37,
+        "examined": 35,
+        "accepted": 30,
+        "bonus": 14,
+        "residual": 5,
+        "draft_forwards": 37,
+        "target_forwards": 19,
+        "accepted_per_round": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          0,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          1
+        ],
+        "t_prefill": 0.1691619999910472,
+        "t_draft": 3.0337611999857472,
+        "t_verify": 1.5567394999816315,
+        "t_accept": 0.03635850004502572,
+        "t_cache": 0.0038835000013932586,
+        "t_total": 4.800261199998204,
+        "eos": false,
+        "hit_cap": true,
+        "output_tokens": 48,
+        "accept_rate_examined": 0.8571428571428571,
+        "accept_rate_proposed": 0.8108108108108109,
+        "mean_accepted_per_verification": 1.5789473684210527,
+        "target_passes_per_output_token": 0.3958333333333333,
+        "host_overhead_s": 0.0003564999933587387,
+        "tokens_per_s": 9.9994558629472
+      },
+      "eos_terminated": false,
+      "tokens_after_eos": 0
+    },
+    "gamma4": {
+      "target_cache_len_ok": true,
+      "draft_cache_len_ok": true,
+      "target_next_prob_max_abs_diff_vs_fresh": 0.0,
+      "draft_next_prob_max_abs_diff_vs_fresh": 0.0011189579963684082,
+      "stats": {
+        "rounds": 13,
+        "proposed": 52,
+        "examined": 42,
+        "accepted": 36,
+        "bonus": 7,
+        "residual": 6,
+        "draft_forwards": 52,
+        "target_forwards": 13,
+        "accepted_per_round": [
+          4,
+          1,
+          4,
+          2,
+          4,
+          0,
+          1,
+          3,
+          1,
+          4,
+          4,
+          4,
+          4
+        ],
+        "t_prefill": 0.22905599999648985,
+        "t_draft": 4.064593099988997,
+        "t_verify": 1.05176199998823,
+        "t_accept": 0.02011349999520462,
+        "t_cache": 0.005500499974004924,
+        "t_total": 5.371246599999722,
+        "eos": false,
+        "hit_cap": true,
+        "output_tokens": 48,
+        "accept_rate_examined": 0.8571428571428571,
+        "accept_rate_proposed": 0.6923076923076923,
+        "mean_accepted_per_verification": 2.769230769230769,
+        "target_passes_per_output_token": 0.2708333333333333,
+        "host_overhead_s": 0.0002215000567957759,
+        "tokens_per_s": 8.93647295955514
+      },
+      "eos_terminated": false,
+      "tokens_after_eos": 0
+    },
+    "target_only_smoke": {
+      "rounds": 0,
+      "proposed": 0,
+      "examined": 0,
+      "accepted": 0,
+      "bonus": 0,
+      "residual": 0,
+      "draft_forwards": 0,
+      "target_forwards": 16,
+      "accepted_per_round": [],
+      "t_prefill": 0.07803190000413451,
+      "t_draft": 0.0,
+      "t_verify": 1.2092343999975128,
+      "t_accept": 0.0,
+      "t_cache": 0.0,
+      "t_total": 1.287345999997342,
+      "eos": false,
+      "hit_cap": true,
+      "output_tokens": 16,
+      "accept_rate_examined": null,
+      "accept_rate_proposed": null,
+      "mean_accepted_per_verification": null,
+      "target_passes_per_output_token": 1.0,
+      "host_overhead_s": 7.9699995694682e-05,
+      "tokens_per_s": 12.428671079906284
+    },
+    "batching": "speculative sampler runs batch 1 without padding; padding path not used"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "all_passed": true
+}

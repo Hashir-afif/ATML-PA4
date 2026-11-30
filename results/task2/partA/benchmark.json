@@ -1,0 +1,1014 @@
+{
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "unit": "milliseconds",
+  "repetitions": 10,
+  "warmup": 3,
+  "results": {
+    "float16/L256": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 0.9417899651452899,
+        "std_ms": 0.06514854733590508,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3.134765625,
+        "peak_reserved_mb": 26.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 2.115750010125339,
+        "std_ms": 0.10148280067142154,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.0859375,
+        "peak_reserved_mb": 46.0
+      },
+      "tiled/forward": {
+        "mean_ms": 4.086560010910034,
+        "std_ms": 0.4819561386128147,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.099609375,
+        "peak_reserved_mb": 30.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 9.400269971229136,
+        "std_ms": 0.40211680313786324,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.0908203125,
+        "peak_reserved_mb": 30.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.07675997912883759,
+        "std_ms": 0.01927234118729598,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.2578125,
+        "peak_reserved_mb": 28.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 0.27554002590477467,
+        "std_ms": 0.00920086151809393,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.76611328125,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.07852008566260338,
+        "std_ms": 0.02222167946210983,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.2578125,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 0.30810004100203514,
+        "std_ms": 0.0694092388201944,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.76611328125,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 1.3160799397155643,
+        "std_ms": 0.6328008367587433,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.25244140625,
+        "peak_reserved_mb": 46.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 1.5606800327077508,
+        "std_ms": 0.4488266461218048,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 9.75,
+        "peak_reserved_mb": 46.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 0.0861999811604619,
+        "std_ms": 0.007124918976437952,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.2587890625,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 0.2821999602019787,
+        "std_ms": 0.019736276838914043,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.01708984375,
+        "peak_reserved_mb": 24.0
+      }
+    },
+    "float16/L512": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 1.0006999829784036,
+        "std_ms": 0.42047136479857977,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 12.51953125,
+        "peak_reserved_mb": 46.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 2.239259984344244,
+        "std_ms": 0.5267112948184653,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 27.296875,
+        "peak_reserved_mb": 62.0
+      },
+      "tiled/forward": {
+        "mean_ms": 13.182070036418736,
+        "std_ms": 4.201792836286093,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 20.7568359375,
+        "peak_reserved_mb": 44.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 31.30804998800159,
+        "std_ms": 2.5148508419299924,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 20.5009765625,
+        "peak_reserved_mb": 46.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.07845000363886356,
+        "std_ms": 0.00240008290948935,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.515625,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 0.2829499775543809,
+        "std_ms": 0.010752019861618075,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3.5322265625,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.07968002464622259,
+        "std_ms": 0.003783318210493429,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.515625,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 0.5621299846097827,
+        "std_ms": 0.402919454641317,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3.5322265625,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 0.7491899887099862,
+        "std_ms": 0.276971733095687,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 24.00439453125,
+        "peak_reserved_mb": 50.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 2.2709700278937817,
+        "std_ms": 0.6444843557194387,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 35.5,
+        "peak_reserved_mb": 70.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 0.0967399450019002,
+        "std_ms": 0.0057864159915369355,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.5166015625,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 0.2877000253647566,
+        "std_ms": 0.017811769345095405,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.53271484375,
+        "peak_reserved_mb": 26.0
+      }
+    },
+    "float16/L1024": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 0.6521200062707067,
+        "std_ms": 0.008476237322668152,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 50.0390625,
+        "peak_reserved_mb": 82.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 3.5628900164738297,
+        "std_ms": 0.5611203885491838,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 107.09375,
+        "peak_reserved_mb": 162.0
+      },
+      "tiled/forward": {
+        "mean_ms": 41.9166199862957,
+        "std_ms": 7.9243520606921205,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 69.2705078125,
+        "peak_reserved_mb": 94.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 106.93009998649359,
+        "std_ms": 20.270445053458207,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 71.607421875,
+        "peak_reserved_mb": 98.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.16044003423303366,
+        "std_ms": 0.010184036673946588,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.03125,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 0.6761100143194199,
+        "std_ms": 0.07285490158438067,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.064453125,
+        "peak_reserved_mb": 30.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.16346999909728765,
+        "std_ms": 0.014042662311063854,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.03125,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 0.549629982560873,
+        "std_ms": 0.07183164318335797,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.064453125,
+        "peak_reserved_mb": 30.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 2.031039958819747,
+        "std_ms": 0.15309186906178984,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 86.00830078125,
+        "peak_reserved_mb": 110.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 4.519209964200854,
+        "std_ms": 0.34679697957372757,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 135.0,
+        "peak_reserved_mb": 178.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 0.16080995555967093,
+        "std_ms": 0.01594981225083038,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.0322265625,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 0.4322599619626999,
+        "std_ms": 0.04831418125360345,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.06396484375,
+        "peak_reserved_mb": 50.0
+      }
+    },
+    "float16/L2048": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 4.443980008363724,
+        "std_ms": 0.08536597846718444,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 200.078125,
+        "peak_reserved_mb": 234.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 14.274049992673099,
+        "std_ms": 0.11845315374686312,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 424.1875,
+        "peak_reserved_mb": 554.0
+      },
+      "tiled/forward": {
+        "mean_ms": 157.77844002004713,
+        "std_ms": 21.265391181310342,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 251.0947265625,
+        "peak_reserved_mb": 290.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 426.52756003662944,
+        "std_ms": 30.11914122221172,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 257.431640625,
+        "peak_reserved_mb": 292.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 1.0848700301721692,
+        "std_ms": 0.04817694539841479,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.0625,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 4.800719954073429,
+        "std_ms": 0.3315845400411901,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 14.12890625,
+        "peak_reserved_mb": 62.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 1.0704299435019493,
+        "std_ms": 0.03706052825689672,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.0625,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 4.260720033198595,
+        "std_ms": 0.0710704218894908,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 14.12890625,
+        "peak_reserved_mb": 62.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 8.963370020501316,
+        "std_ms": 3.1621885904963087,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 324.01611328125,
+        "peak_reserved_mb": 366.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 14.998240023851395,
+        "std_ms": 0.07972558792545553,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 526.0,
+        "peak_reserved_mb": 622.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 0.39896999951452017,
+        "std_ms": 0.08787678107242841,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.0634765625,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 1.5541700180619955,
+        "std_ms": 1.164589366384257,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 10.12646484375,
+        "peak_reserved_mb": 62.0
+      }
+    },
+    "float16/L4096": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 17.249080096371472,
+        "std_ms": 0.07524223540958908,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 800.15625,
+        "peak_reserved_mb": 1086.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 56.19221995584667,
+        "std_ms": 0.15791518606797528,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1688.375,
+        "peak_reserved_mb": 2110.0
+      },
+      "tiled/forward": {
+        "mean_ms": 562.5922299921513,
+        "std_ms": 56.48555580876935,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 953.9306640625,
+        "peak_reserved_mb": 1010.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 1491.457030014135,
+        "std_ms": 70.73985353269437,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 968.267578125,
+        "peak_reserved_mb": 1012.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 2.5572299724444747,
+        "std_ms": 0.12239770823609415,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4.125,
+        "peak_reserved_mb": 62.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 12.510499986819923,
+        "std_ms": 0.10547986213203435,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 28.2578125,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 2.4526200024411082,
+        "std_ms": 0.05627491958901965,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4.125,
+        "peak_reserved_mb": 62.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 5.529300007037818,
+        "std_ms": 0.9442150277229897,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 28.2578125,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 39.39219997264445,
+        "std_ms": 0.07194512683662044,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1256.03173828125,
+        "peak_reserved_mb": 1330.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 60.43718000873923,
+        "std_ms": 3.034498036721623,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2076.0,
+        "peak_reserved_mb": 2354.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 1.0654999874532223,
+        "std_ms": 0.379191975396657,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4.1259765625,
+        "peak_reserved_mb": 62.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 3.129579988308251,
+        "std_ms": 0.11154707208248954,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 32.25146484375,
+        "peak_reserved_mb": 80.0
+      }
+    },
+    "float16/L8192": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 68.66619004867971,
+        "std_ms": 0.8267562538956678,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3200.3125,
+        "peak_reserved_mb": 4206.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 567.418359988369,
+        "std_ms": 5.124063091476638,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 6736.75,
+        "peak_reserved_mb": 9278.0
+      },
+      "tiled/forward": {
+        "mean_ms": 2084.9598600296304,
+        "std_ms": 156.42137625483218,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3716.3525390625,
+        "peak_reserved_mb": 3790.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 5632.809009985067,
+        "std_ms": 157.0093428577809,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3746.689453125,
+        "peak_reserved_mb": 3830.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 13.759520021267235,
+        "std_ms": 0.12387877429467437,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.25,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 17.416870035231113,
+        "std_ms": 0.3179798629318533,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 56.515625,
+        "peak_reserved_mb": 140.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 3.247110010124743,
+        "std_ms": 0.06179205922125349,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.25,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 16.520619997754693,
+        "std_ms": 0.05976756893309301,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 56.515625,
+        "peak_reserved_mb": 140.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 120.00955000985414,
+        "std_ms": 0.0635208205752091,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4944.06298828125,
+        "peak_reserved_mb": 5118.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 526.2647300027311,
+        "std_ms": 4.260489827346391,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8248.0,
+        "peak_reserved_mb": 9214.0
+      },
+      "sdpa_cudnn/forward": {
+        "mean_ms": 3.075079992413521,
+        "std_ms": 0.01248935360916708,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.2509765625,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_cudnn/forward_backward": {
+        "mean_ms": 11.14378001075238,
+        "std_ms": 0.23777887660022465,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 64.50146484375,
+        "peak_reserved_mb": 136.0
+      }
+    },
+    "float32/L256": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 0.8629800053313375,
+        "std_ms": 0.18109267772489612,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 6.142578125,
+        "peak_reserved_mb": 44.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 2.0498300436884165,
+        "std_ms": 0.21354738910619192,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 9.59375,
+        "peak_reserved_mb": 46.0
+      },
+      "tiled/forward": {
+        "mean_ms": 5.739130009897053,
+        "std_ms": 2.5666822040600468,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 5.849609375,
+        "peak_reserved_mb": 30.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 11.192020028829575,
+        "std_ms": 2.6273923476065475,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 7.34375,
+        "peak_reserved_mb": 32.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.15026000328361988,
+        "std_ms": 0.015362458911965004,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.5078125,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 1.0543499840423465,
+        "std_ms": 0.49507150381090764,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.5234375,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.13429000973701477,
+        "std_ms": 0.004774208194660046,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 0.5078125,
+        "peak_reserved_mb": 24.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 1.124980067834258,
+        "std_ms": 1.2306581318998717,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 3.0234375,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 0.7147299824282527,
+        "std_ms": 0.3107326393800187,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 5.75244140625,
+        "peak_reserved_mb": 44.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 1.1411000043153763,
+        "std_ms": 0.5375457608350706,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 10.0,
+        "peak_reserved_mb": 46.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    },
+    "float32/L512": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 0.8570999605581164,
+        "std_ms": 0.1150968874939645,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 24.53515625,
+        "peak_reserved_mb": 68.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 2.0996400620788336,
+        "std_ms": 0.2382419542413933,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 36.3125,
+        "peak_reserved_mb": 72.0
+      },
+      "tiled/forward": {
+        "mean_ms": 10.52139000967145,
+        "std_ms": 1.194053077839388,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 16.2568359375,
+        "peak_reserved_mb": 42.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 27.920159953646362,
+        "std_ms": 3.101482121139275,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 19.46875,
+        "peak_reserved_mb": 44.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.1575100002810359,
+        "std_ms": 0.008413246226028862,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.015625,
+        "peak_reserved_mb": 28.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 0.7171399891376495,
+        "std_ms": 0.04872417853450439,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 6.046875,
+        "peak_reserved_mb": 32.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.1843499718233943,
+        "std_ms": 0.07773870826083204,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1.015625,
+        "peak_reserved_mb": 26.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 0.5422599613666534,
+        "std_ms": 0.04501995073143001,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 6.046875,
+        "peak_reserved_mb": 32.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 0.3829599590972066,
+        "std_ms": 0.0649226632133718,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 21.00439453125,
+        "peak_reserved_mb": 48.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 1.4961999841034412,
+        "std_ms": 0.9068470155718112,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 36.0,
+        "peak_reserved_mb": 70.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    },
+    "float32/L1024": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 2.271780068986118,
+        "std_ms": 0.14580200386390593,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 98.0703125,
+        "peak_reserved_mb": 140.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 6.58831000328064,
+        "std_ms": 0.1616968727726741,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 141.125,
+        "peak_reserved_mb": 236.0
+      },
+      "tiled/forward": {
+        "mean_ms": 37.661450006999075,
+        "std_ms": 8.164715045095605,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 52.2705078125,
+        "peak_reserved_mb": 92.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 108.3091399865225,
+        "std_ms": 14.355859254671774,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 59.482421875,
+        "peak_reserved_mb": 92.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 0.991969951428473,
+        "std_ms": 0.03172303344172563,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.03125,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 3.5137800499796867,
+        "std_ms": 0.053569701239186356,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 12.09375,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 0.9906499879434705,
+        "std_ms": 0.049613164871192154,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2.03125,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 2.919070003554225,
+        "std_ms": 0.06046047398838304,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 12.09375,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 2.084100036881864,
+        "std_ms": 0.07851360892930112,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 80.00830078125,
+        "peak_reserved_mb": 126.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 5.402189982123673,
+        "std_ms": 0.5861079581676039,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 136.0,
+        "peak_reserved_mb": 190.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    },
+    "float32/L2048": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 9.734470001421869,
+        "std_ms": 1.4888830325544273,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 392.140625,
+        "peak_reserved_mb": 554.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 26.870719995349646,
+        "std_ms": 0.771952609755989,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 556.25,
+        "peak_reserved_mb": 938.0
+      },
+      "tiled/forward": {
+        "mean_ms": 144.62642003782094,
+        "std_ms": 54.929958086110595,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 185.0947265625,
+        "peak_reserved_mb": 222.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 349.0930600557476,
+        "std_ms": 35.7914251192816,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 200.306640625,
+        "peak_reserved_mb": 242.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 3.8075499469414353,
+        "std_ms": 0.10251221551787054,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4.0625,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 11.765669984742999,
+        "std_ms": 1.9409936563472108,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 24.1875,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 2.7359999949112535,
+        "std_ms": 0.4723397929346256,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4.0625,
+        "peak_reserved_mb": 42.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 6.750319991260767,
+        "std_ms": 2.1896455004468725,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 24.1875,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 8.830590010620654,
+        "std_ms": 0.06011062407391985,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 312.01611328125,
+        "peak_reserved_mb": 366.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 18.177220015786588,
+        "std_ms": 1.008637021954692,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 528.0,
+        "peak_reserved_mb": 622.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    },
+    "float32/L4096": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 39.7649799939245,
+        "std_ms": 0.7608759949359755,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1568.28125,
+        "peak_reserved_mb": 2110.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 103.56807999778539,
+        "std_ms": 0.2605967739779494,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2208.5,
+        "peak_reserved_mb": 3646.0
+      },
+      "tiled/forward": {
+        "mean_ms": 507.6266499701887,
+        "std_ms": 51.0897102117747,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 693.9306640625,
+        "peak_reserved_mb": 768.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 1298.1549899792299,
+        "std_ms": 132.98067777211244,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 725.142578125,
+        "peak_reserved_mb": 808.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 14.913290017284453,
+        "std_ms": 0.14834236086494826,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.125,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 19.513960042968392,
+        "std_ms": 0.43453342331883565,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 48.375,
+        "peak_reserved_mb": 122.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 4.859660053625703,
+        "std_ms": 0.15732980248746362,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8.125,
+        "peak_reserved_mb": 82.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 18.725229986011982,
+        "std_ms": 0.12148483416687682,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 48.375,
+        "peak_reserved_mb": 122.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 26.477440050803125,
+        "std_ms": 0.639084025952528,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 1232.03173828125,
+        "peak_reserved_mb": 1330.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 52.99163996241987,
+        "std_ms": 0.038761617109141756,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2080.0,
+        "peak_reserved_mb": 2354.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    },
+    "float32/L8192": {
+      "sdpa_dispatched_backend": "EFFICIENT_ATTENTION",
+      "dense/forward": {
+        "mean_ms": 487.3026399873197,
+        "std_ms": 8.530818817532204,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 6272.5625,
+        "peak_reserved_mb": 8278.0
+      },
+      "dense/forward_backward": {
+        "mean_ms": 2463.8329199980944,
+        "std_ms": 30.512811688117132,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8801.0,
+        "peak_reserved_mb": 14422.0
+      },
+      "tiled/forward": {
+        "mean_ms": 1863.6217700550333,
+        "std_ms": 105.90100997709011,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2684.3525390625,
+        "peak_reserved_mb": 2770.0
+      },
+      "tiled/forward_backward": {
+        "mean_ms": 5471.844170009717,
+        "std_ms": 214.5169304099139,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 2747.564453125,
+        "peak_reserved_mb": 2850.0
+      },
+      "sdpa_default/forward": {
+        "mean_ms": 21.018259995616972,
+        "std_ms": 0.5034159441636483,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 16.25,
+        "peak_reserved_mb": 102.0
+      },
+      "sdpa_default/forward_backward": {
+        "mean_ms": 72.16166995931417,
+        "std_ms": 0.6224309524107376,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 96.75,
+        "peak_reserved_mb": 200.0
+      },
+      "sdpa_flash/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_flash/forward_backward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_efficient/forward": {
+        "mean_ms": 17.544979974627495,
+        "std_ms": 0.06048051978859876,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 16.25,
+        "peak_reserved_mb": 102.0
+      },
+      "sdpa_efficient/forward_backward": {
+        "mean_ms": 71.8991500325501,
+        "std_ms": 0.08640727520926406,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 96.75,
+        "peak_reserved_mb": 200.0
+      },
+      "sdpa_math/forward": {
+        "mean_ms": 105.9973299736157,
+        "std_ms": 0.7100188636107225,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 4896.06298828125,
+        "peak_reserved_mb": 5094.0
+      },
+      "sdpa_math/forward_backward": {
+        "mean_ms": 470.28772002086043,
+        "std_ms": 3.390621104980699,
+        "reps": 10,
+        "peak_allocated_mb_above_inputs": 8256.0,
+        "peak_reserved_mb": 9190.0
+      },
+      "sdpa_cudnn/forward": "unsupported: No available kernel. Aborting execution.",
+      "sdpa_cudnn/forward_backward": "unsupported: No available kernel. Aborting execution."
+    }
+  }
+}

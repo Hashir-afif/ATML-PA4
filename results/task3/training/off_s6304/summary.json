@@ -1,0 +1,95 @@
+{
+  "method": "off",
+  "seed": 6304,
+  "updates": 157,
+  "skipped_updates": 8,
+  "presentations": 827,
+  "scored_tokens": {
+    "math": 30000,
+    "short": 10000
+  },
+  "costs_s": {
+    "student_rollout_s": 0.0,
+    "teacher_scoring_s": 46.37299479934154,
+    "student_fwd_bwd_s": 166.83455029982724,
+    "optimizer_s": 1.584686000016518
+  },
+  "wall_s_this_session": 217.37044110000716,
+  "peak_allocated_gb": 5.075023651123047,
+  "adapter_params": 1081344,
+  "student_params": 495114112,
+  "teacher": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "student_base": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "settings": {
+    "seeds": [
+      6304,
+      6305
+    ],
+    "methods": [
+      "off_policy",
+      "on_policy"
+    ],
+    "token_quota": {
+      "math": 30000,
+      "short": 10000
+    },
+    "response_caps": {
+      "math": 192,
+      "short": 32
+    },
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "microbatch": 1,
+    "tokens_per_update": 256,
+    "optimizer": {
+      "name": "adamw",
+      "lr": 0.0003,
+      "weight_decay": 0.01
+    },
+    "lr_schedule": "constant",
+    "precision": {
+      "backbone": "float16",
+      "adapters": "float32",
+      "optimizer_states": "float32",
+      "autocast": "float16",
+      "grad_scaler": "dynamic"
+    },
+    "grad_clip": 1.0,
+    "loss": "forward_kl_teacher_to_student_full_vocab",
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    },
+    "teacher_pool": "one_response_per_scheduled_presentation",
+    "pool_batch": {
+      "math": 16,
+      "short": 32
+    },
+    "recovery_every_updates": 10
+  },
+  "adapter_dir": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\checkpoints\\task3\\adapters\\off_s6304",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

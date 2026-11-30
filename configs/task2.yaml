@@ -1,0 +1,86 @@
+# Task 2: Efficient attention and context memory. Manual §2. Citations as in task1.yaml. "DESIGN CHOICE" marks choices made for this study.
+seed: 6304                                   # Shared conventions
+
+part_a:                                      # §2 Part A
+  batch: 2
+  heads: 4
+  head_dim: 64
+  seq_lens: [256, 512, 1024, 2048, 4096, 8192]
+  dtypes: [float16, float32]                 # "FP16 and FP32 as supported"
+  repetitions: 10                            # "ten warmed-up repetitions per supported condition"
+  warmup: 3                                  # implementation choice
+  tile_sizes: [64, 128, 256]                 # implementation choice (A2 "verify outputs across tile sizes")
+  correctness_max_len: 4096                  # implementation choice: dense FP32 fwd+bwd reference fits 8 GB up to 4,096;
+                                             # 8,192 is benchmarked without forcing an infeasible dense baseline
+
+part_b:                                      # §2 Part B
+  model: {layers: 2, d_model: 128, heads: 4, head_dim: 32, mlp_mult: 4, vocab: 256, seq_len: 256,
+          norm: pre_layernorm, positional: sinusoidal, token_embedding: learned}
+  optim: {name: adamw, peak_lr: 8.0e-4, weight_decay: 0.01, batch: 32, updates: 4500,
+          warmup: 200, final_lr_fraction: 0.15, schedule: linear_decay, grad_clip: 1.0}
+  eval_at: [500, 1000, 1500, 2000, 3000, 4500]
+  seeds: [6304, 6305, 6306]
+  test_sequences_per_cell: 1024              # frozen data/mqar/mqar_test.jsonl.gz (9 cells x 1024)
+  window: 64                                 # W = 64; two-layer access limit 2(W-1) = 126
+  dilated_offsets: {start: 0, stop: 252, step: 4}   # B2: two heads at offsets {0,4,...,252}; two heads last 64
+  distance_bins: [[0, 32], [32, 64], [64, 128], [128, 256]]
+  chance: {label_space: 0.015625, per_example: "1/K"}
+  training_stream: shared_stream_seeded_permutation   # implementation choice: one 144,000-example generator stream
+                                             # per (K, regime); each seed reads it in its own seeded permutation
+  dilated_regime: mixed                      # implementation choice: B2 does not name it; mixed matches linear B2 runs
+  sweep_batch: 4                             # forward sweep B (matched across operators)
+  runs:                                      # B1 + B2 (manual Steps 4-5)
+    dense_K4_mixed:    {attention: dense,   K: 4,  regime: mixed}
+    dense_K8_mixed:    {attention: dense,   K: 8,  regime: mixed}
+    dense_K16_mixed:   {attention: dense,   K: 16, regime: mixed}
+    dense_K16_near:    {attention: dense,   K: 16, regime: near}
+    window_K4_near:    {attention: window,  K: 4,  regime: near}
+    window_K8_near:    {attention: window,  K: 8,  regime: near}
+    window_K16_near:   {attention: window,  K: 16, regime: near}
+    window_K16_mixed:  {attention: window,  K: 16, regime: mixed}
+    linear_K4_mixed:   {attention: linear_elu1, K: 4,  regime: mixed}
+    linear_K8_mixed:   {attention: linear_elu1, K: 8,  regime: mixed}
+    linear_K16_mixed:  {attention: linear_elu1, K: 16, regime: mixed}
+    dilated_K4_mixed:  {attention: local_dilated, K: 4,  regime: mixed}
+    dilated_K16_mixed: {attention: local_dilated, K: 16, regime: mixed}
+  b3:                                        # §2 Step 6: one intervention, K = 16, 3 seeds, <= 5% extra params
+    # DESIGN CHOICE: intervention, comparator, selection rule and prediction were written here before any B3 evaluation
+    intervention: >-
+      Selective (gated) writes to the compressed linear-attention state: beta_t = sigmoid(w.x_t + b) per head scales
+      phi(k_t) in S_t = S_{t-1} + beta_t phi(k_t) v_t^T and z_t = z_{t-1} + beta_t phi(k_t), so filler tokens can be
+      kept out of the d x d state. +1,032 trainable parameters (~0.2%); identical state size to linear_elu1.
+    attention: gated_linear
+    comparator: linear_K16_mixed             # ELU+1 linear attention, same K, regime, budget; equal state bytes/layer
+    prediction: >-
+      Gated writes will raise K=16 mixed-regime test accuracy above the ungated linear comparator, with the largest
+      gain in the far distance bins, because ungated linear attention accumulates every filler token into the same
+      d x d state and that interference grows with source-query distance. It will remain below dense attention.
+    development_selection_rule: >-
+      gate bias initialisation chosen from {-2, 0, 2} by K16/mixed development accuracy after 1,500 updates of seed
+      6304 (same schedule, truncated); final-test sets untouched.
+    dev_candidates_gate_bias: [-2.0, 0.0, 2.0]
+    dev_seed: 6304
+    dev_updates: 1500
+  forward_sweep_lens: [256, 1024, 4096, 8192]
+
+part_c:                                      # §2 Part C
+  model: {name: Qwen/Qwen2.5-1.5B-Instruct, revision_key: model_target, dtype: float16, attn_implementation: sdpa}
+  decoding: {greedy: true, max_new_tokens: 16}   # max_new_tokens: implementation choice (5-digit answer + EOS)
+  prompts: external/atml-pa4-datasets/data/kv_retrieval/kv_retrieval_cases.jsonl.gz   # 180 frozen prompts
+  quant_group: 64                            # §2: 64 elements, FP16 scale + FP16 offset
+  int4_bits: 4
+  hybrid_low_bits: 2                         # C4
+  sink_tokens: 8                             # C2
+  recent_tokens: 64                          # C2
+  retention_sharing: shared                  # implementation choice: one set of retained positions for all layers and
+                                             # heads (scores summed over layers, heads, suffix queries); indices once
+  question_marker: QUESTION_BEGIN            # pre-question context = tokens before this marker; the question suffix
+                                             # (marker .. end of chat template) is the observation window, kept FP16
+  index_bytes: 2                             # int16 position index per explicitly selected position (L < 32,768)
+  answer_regex: '(?<![0-9])([0-9]{5})(?![0-9])'   # fixed deterministic extractor: first standalone 5-digit number
+  bootstrap_resamples: 2000                  # C5: at least 2,000
+  codec_benchmark: {batch_sizes: [1, 8], context_lens: [2048, 4096], repetitions: 10, warmup: 3}   # C5
+
+paths:
+  results: results/task2
+  checkpoints: checkpoints/task2

@@ -1,0 +1,1 @@
+Superseded 2026-11-26: Task 3 outputs produced while model.generate() inherited Qwen2.5 generation_config repetition_penalty=1.1 (supplied prefix banks, teacher pool, on-policy rollouts, answer quality) and everything downstream. Kept for reference only.

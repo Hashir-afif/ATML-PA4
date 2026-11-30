@@ -1,0 +1,119 @@
+{
+  "condition": "p2_wanda_s50",
+  "model": {
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "sdpa": {
+    "flash_available": false,
+    "flash_enabled": true,
+    "mem_efficient_enabled": true,
+    "math_enabled": true,
+    "cudnn_enabled": true
+  },
+  "storage": {
+    "params": {
+      "unique_params": 1543714304,
+      "eligible_params": 1310195712,
+      "other_params": 233518592,
+      "tied_embeddings": true,
+      "named_params_with_duplicates": 1777088000
+    },
+    "eligible_nonzeros": 655097856,
+    "eligible_nonzero_fraction": 0.5,
+    "fp16_dense_bytes": 3087428608,
+    "other_fp16_bytes": 467037184,
+    "eligible_bytes": 1473970176,
+    "total_bytes": 1941007360,
+    "format": "1 mask bit per eligible weight (byte-aligned per tensor) + 16 bits per nonzero",
+    "nominal_bits_per_eligible_weight": 9.0
+  },
+  "method": "wanda",
+  "target_sparsity": 0.5,
+  "pattern": "unstructured",
+  "achieved_eligible_sparsity": 0.5,
+  "eligible_zeros": 655097856,
+  "compression_seconds_incl_diagnostics": 8.265109199797735,
+  "calib_rel_output_error_mean": 0.02744213714903504,
+  "calib_rel_output_error_numel_weighted": 0.03137087556853007,
+  "ppl_wikitext2": {
+    "N_scored_tokens": 50000,
+    "n_windows": 437,
+    "mean_nll": 3.2386169219589234,
+    "ppl": 25.49843102803092
+  },
+  "ppl_c4_val": {
+    "N_scored_tokens": 50000,
+    "n_windows": 177,
+    "mean_nll": 3.0552057205200196,
+    "ppl": 21.225551609315037
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.4265,
+    "acc_norm": 0.581,
+    "task": "hellaswag (lm-eval-harness v1.0 preprocessing, zero-shot, target delimiter ' ')",
+    "seconds": 174.43485109996982,
+    "first512": {
+      "acc": 0.408203125,
+      "acc_norm": 0.541015625
+    }
+  },
+  "latency": {
+    "unit": "seconds",
+    "repetitions": 5,
+    "warmup": 2,
+    "execution": "dense FP16 kernels (zeros / fake-quantized weights are NOT accelerated)",
+    "prefill_512": {
+      "mean": 0.08204712001606822,
+      "std": 0.0008712358193900149,
+      "all": [
+        0.08294550003483891,
+        0.08286079997196794,
+        0.08123750006780028,
+        0.08080110000446439,
+        0.08239070000126958
+      ],
+      "peak_allocated_gb": 3.046050548553467
+    },
+    "prefill_2048": {
+      "mean": 0.5876318800263107,
+      "std": 0.0007579305405276882,
+      "all": [
+        0.5871157001238316,
+        0.5889433999545872,
+        0.5867441999725997,
+        0.5878942999988794,
+        0.5874618000816554
+      ],
+      "peak_allocated_gb": 3.5264086723327637
+    },
+    "decode_64": {
+      "mean": 4.357491539977491,
+      "std": 0.05492262541281913,
+      "all": [
+        4.263562399893999,
+        4.3857833000365645,
+        4.430887699825689,
+        4.358209500089288,
+        4.349014800041914
+      ],
+      "per_token_mean": 0.06808580531214829,
+      "peak_allocated_gb": 3.0542163848876953
+    }
+  }
+}

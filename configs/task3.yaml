@@ -1,0 +1,64 @@
+# Task 3: Policy distillation and speculative decoding. Manual §3. Citations as in task1.yaml.
+seed: 6304                                   # Shared conventions
+
+models:
+  target: {name: Qwen/Qwen2.5-1.5B-Instruct, revision_key: model_target, dtype: float16}   # §3 Models
+  draft:  {name: Qwen/Qwen2.5-0.5B-Instruct, revision_key: model_draft, dtype: float16}    # §3 Models
+  chat_format: qwen_default_chat_template_non_thinking   # same format as the supplied prefix banks (setup_data.py)
+
+sampler_validation:                          # §3 Step 1
+  markov_symbols: 3
+  sequence_length: 3
+  num_sequences: 100000
+  min_expected_count: 10
+  alpha: 0.01
+
+data:
+  gsm8k_train: external/atml-pa4-datasets/data/public_locked/gsm8k_train_locked.jsonl.gz   # 500 IDs
+  gsm8k_test: external/atml-pa4-datasets/data/public_locked/gsm8k_test_locked.jsonl.gz     # 60 IDs
+  short_train: external/atml-pa4-datasets/data/short_form/short_train.jsonl                # 300
+  short_test: external/atml-pa4-datasets/data/short_form/short_test.jsonl                  # 60 (30 familiar/30 shifted)
+  prefix_banks: external/atml-pa4-datasets/data/prefix_banks/prefix_banks_locked.jsonl.gz
+  template_split: fixed_by_supplied_files    # short_train uses only the "familiar" surface templates of answer
+                                             # types 0-2 (month / integer / code); short_test "shifted" items use
+                                             # different templates for the same answer types (checked 2026-11-24)
+
+distillation:                                # §3 Distillation budget table
+  seeds: [6304, 6305]
+  methods: [off_policy, on_policy]
+  token_quota: {math: 30000, short: 10000}
+  response_caps: {math: 192, short: 32}
+  temperature: 1.0
+  top_p: 1.0
+  microbatch: 1
+  tokens_per_update: 256                     # short final update permitted
+  optimizer: {name: adamw, lr: 3.0e-4, weight_decay: 0.01}
+  lr_schedule: constant                      # implementation choice (manual specifies none)
+  precision: {backbone: float16, adapters: float32, optimizer_states: float32, autocast: float16,
+              grad_scaler: dynamic}
+  grad_clip: 1.0                             # after unscale
+  loss: forward_kl_teacher_to_student_full_vocab   # KL(p_T || q_theta), normalised by supervised tokens/update
+  lora: {r: 8, alpha: 16, dropout: 0.0, target_modules: [q_proj, k_proj, v_proj, o_proj]}
+  teacher_pool: one_response_per_scheduled_presentation   # implementation choice: frozen pool covering exactly the
+                                             # token quotas, shared by both seeds; generated once in seeded batches
+  pool_batch: {math: 16, short: 32}          # implementation choice (generation batch only)
+  recovery_every_updates: 10                 # implementation choice (recovery checkpoint cadence)
+
+evaluation:                                  # §3 Held-out evaluation
+  gammas: [2, 4]
+  repetitions: 2
+  speed_max_new_tokens: 64                   # EOS-aware primary benchmark
+  quality_max_new_tokens: {math: 512, short: 32}
+  fixed64_prompts: 24                        # math prompts, ignore EOS for timing only
+  bank_positions: {short: [1, 64], long: [65, 192], max_per_prompt: 32,
+                   bins: [[1, 16], [17, 32], [33, 64]]}
+  bootstrap_resamples: 10000                 # implementation choice; 95% CIs (§3 Required Evidence)
+  unmerged_draft: off_s6304                  # implementation choice: the one adapter timed unmerged (§3 Step 6)
+  bank_seed_offsets: {exact_spec_original_gamma4: 789, student: 2024}   # implementation choice (supplied banks use
+                                             # 6304 + 10007 j (+123 for the draft)); ours add these offsets
+  quality_batch: {math: 8, short: 30}        # implementation choice (generation batch only)
+  quality_decoding: greedy                   # implementation choice for standalone answer quality
+
+paths:
+  results: results/task3
+  checkpoints: checkpoints/task3

@@ -1,0 +1,12 @@
+[2026-11-24 22:16:35] ===== runner start pid=15504 PA4 pipeline: group=None phases=['setup'] only=setup_data_public =====
+[2026-11-24 22:16:35] START setup_data_public attempt 1 (est 25 min, limit 120 min)
+[2026-11-24 22:18:07] OK    setup_data_public (1.5 min, est 25)
+[2026-11-24 22:18:07] ===== ALL DONE: 1 steps complete (PA4 pipeline: group=None phases=['setup'] only=setup_data_public) =====
+[2026-11-24 22:18:08] ===== runner start pid=20136 PA4 pipeline: group=None phases=['setup'] only=setup_data_check =====
+[2026-11-24 22:18:08] START setup_data_check attempt 1 (est 1 min, limit 30 min)
+[2026-11-24 22:18:08] OK    setup_data_check (0.0 min, est 1)
+[2026-11-24 22:18:08] ===== ALL DONE: 1 steps complete (PA4 pipeline: group=None phases=['setup'] only=setup_data_check) =====
+[2026-11-24 22:18:08] ===== runner start pid=52940 PA4 pipeline: group=None phases=['setup'] only=setup_prefetch_models =====
+[2026-11-24 22:18:08] START setup_prefetch_models attempt 1 (est 20 min, limit 120 min)
+[2026-11-24 22:34:30] OK    setup_prefetch_models (16.4 min, est 20)
+[2026-11-24 22:34:30] ===== ALL DONE: 1 steps complete (PA4 pipeline: group=None phases=['setup'] only=setup_prefetch_models) =====

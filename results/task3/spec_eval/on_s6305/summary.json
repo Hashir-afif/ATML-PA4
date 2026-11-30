@@ -1,0 +1,128 @@
+{
+  "setup_seconds_incl_load": 16.427407600014703,
+  "target": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "draft": "on_s6305",
+  "costs": {
+    "unit": "ms",
+    "reps": 10,
+    "by_context": {
+      "64": {
+        "target_feed1": 75.95153999573085,
+        "target_feed3": 90.2095500001451,
+        "target_feed5": 69.95272000494879,
+        "draft_feed1": 76.4139199978672,
+        "draft_feed3": 66.61628999863751,
+        "draft_feed5": 65.07959000300616,
+        "c": 1.006087829189011,
+        "v_gamma2": 1.1877250942537263,
+        "v_gamma4": 0.9210177964644396
+      },
+      "128": {
+        "target_feed1": 72.35386000247672,
+        "target_feed3": 82.1237599971937,
+        "target_feed5": 77.43189999600872,
+        "draft_feed1": 60.88133999728598,
+        "draft_feed3": 58.070289992610924,
+        "draft_feed5": 70.17977000505198,
+        "c": 0.8414387289800705,
+        "v_gamma2": 1.1350294233698457,
+        "v_gamma4": 1.0701834013189921
+      },
+      "256": {
+        "target_feed1": 95.31332000042312,
+        "target_feed3": 84.8269100068137,
+        "target_feed5": 102.97434999665711,
+        "draft_feed1": 70.4500400024699,
+        "draft_feed3": 73.62075000419281,
+        "draft_feed5": 89.16577000345569,
+        "c": 0.739141601637181,
+        "v_gamma2": 0.8899795957840639,
+        "v_gamma4": 1.0803773281237081
+      },
+      "512": {
+        "target_feed1": 98.10360999836121,
+        "target_feed3": 78.35026000102516,
+        "target_feed5": 98.52732999424916,
+        "draft_feed1": 103.08695000130683,
+        "draft_feed3": 73.32943999790587,
+        "draft_feed5": 82.20099000027403,
+        "c": 1.0507967036384174,
+        "v_gamma2": 0.7986480823930331,
+        "v_gamma4": 1.004319107073583
+      }
+    }
+  },
+  "summary": {
+    "spec_gamma2": {
+      "n_runs": 240,
+      "output_tokens_mean": 40.291666666666664,
+      "eos_fraction": 0.44166666666666665,
+      "cap_fraction": 0.5583333333333333,
+      "tokens_per_s_mean": 8.70321666290521,
+      "latency_s_mean": 4.154878805417078,
+      "target_passes_per_output_token": 0.39286452947259565,
+      "peak_allocated_gb_max": 3.8335318565368652,
+      "accept_examined": 0.8637726688562045,
+      "accept_proposed": 0.8011920529801324,
+      "mean_accepted_per_verification": 1.5922611213477231,
+      "draft_forwards_per_output_token": 0.7807652533609101,
+      "time_split_s": {
+        "t_prefill": 0.19168308874953557,
+        "t_draft": 2.5241374191682553,
+        "t_verify": 1.4123004174986515,
+        "t_accept": 0.022374222913276752,
+        "t_cache": 0.00403147250120431,
+        "host_overhead_s": 0.0003521845861541806
+      }
+    },
+    "spec_gamma4": {
+      "n_runs": 240,
+      "output_tokens_mean": 40.02916666666667,
+      "eos_fraction": 0.44583333333333336,
+      "cap_fraction": 0.5541666666666667,
+      "tokens_per_s_mean": 7.853491427394991,
+      "latency_s_mean": 4.607125932084333,
+      "target_passes_per_output_token": 0.26949099614864164,
+      "peak_allocated_gb_max": 3.840158462524414,
+      "accept_examined": 0.8777899743871204,
+      "accept_proposed": 0.7085056113408151,
+      "mean_accepted_per_verification": 2.779837775202781,
+      "draft_forwards_per_output_token": 1.0573540126990737,
+      "time_split_s": {
+        "t_prefill": 0.19169470749972486,
+        "t_draft": 3.420657814999989,
+        "t_verify": 0.9701697895855129,
+        "t_accept": 0.019471103331428215,
+        "t_cache": 0.004878620414820034,
+        "host_overhead_s": 0.0002538962528584913
+      }
+    },
+    "target_only": {
+      "n_runs": 240,
+      "output_tokens_mean": 39.42916666666667,
+      "eos_fraction": 0.4708333333333333,
+      "cap_fraction": 0.5291666666666667,
+      "tokens_per_s_mean": 9.760965540760461,
+      "latency_s_mean": 3.853825754583886,
+      "target_passes_per_output_token": 1.0,
+      "peak_allocated_gb_max": 3.834117889404297
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

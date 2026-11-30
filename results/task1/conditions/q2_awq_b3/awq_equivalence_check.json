@@ -1,0 +1,6 @@
+{
+  "max_abs_logit_diff": 0.15966796875,
+  "mean_abs_logit_diff": 0.004774120170623064,
+  "argmax_agreement": 0.9990234375,
+  "note": "full-precision (FP16-stored) rescaling only; residual differences are FP16 rounding of folded weights"
+}

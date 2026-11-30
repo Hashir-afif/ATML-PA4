@@ -1,0 +1,246 @@
+{
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "unit": "ms",
+  "repetitions": 10,
+  "warmup": 3,
+  "results": {
+    "L2633/B1": {
+      "context_tokens": 2633,
+      "fp16_bytes": 75493376,
+      "decode_step_fp16": {
+        "mean_ms": 86.31250000617001,
+        "std_ms": 3.8316146424285074
+      },
+      "int4_tokenwise": {
+        "serialized_bytes": 21417984,
+        "formula_bytes": 21417984,
+        "pack_encode": {
+          "mean_ms": 56.273939996026456,
+          "std_ms": 1.483990586716827
+        },
+        "unpack_decode": {
+          "mean_ms": 31.44628999580164,
+          "std_ms": 1.5456944906771233
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 127.14533999678679,
+          "std_ms": 7.094974260609082
+        }
+      },
+      "int4_channelK": {
+        "serialized_bytes": 21417984,
+        "formula_bytes": 21417984,
+        "pack_encode": {
+          "mean_ms": 60.61086999834515,
+          "std_ms": 10.082012972552429
+        },
+        "unpack_decode": {
+          "mean_ms": 39.61581999901682,
+          "std_ms": 10.324822139235398
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 139.6019699954195,
+          "std_ms": 24.02743790638662
+        }
+      },
+      "int2_channelK": {
+        "serialized_bytes": 12013568,
+        "formula_bytes": 12013568,
+        "pack_encode": {
+          "mean_ms": 56.825859993114136,
+          "std_ms": 5.817086098682658
+        },
+        "unpack_decode": {
+          "mean_ms": 33.40494999429211,
+          "std_ms": 7.647022694756746
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 119.61117999744602,
+          "std_ms": 10.490219380375047
+        }
+      },
+      "peak_allocated_gb_decode_with_unpack": 3.229802131652832
+    },
+    "L2633/B8": {
+      "context_tokens": 2633,
+      "fp16_bytes": 603947008,
+      "decode_step_fp16": {
+        "mean_ms": 168.4542400034843,
+        "std_ms": 1.5533253456395988
+      },
+      "int4_tokenwise": {
+        "serialized_bytes": 171343872,
+        "formula_bytes": 171343872,
+        "pack_encode": {
+          "mean_ms": 115.53751000319608,
+          "std_ms": 0.6986165648963237
+        },
+        "unpack_decode": {
+          "mean_ms": 47.96434999734629,
+          "std_ms": 0.4885113643053434
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 212.59454000391997,
+          "std_ms": 7.20153193220401
+        }
+      },
+      "int4_channelK": {
+        "serialized_bytes": 171343872,
+        "formula_bytes": 171343872,
+        "pack_encode": {
+          "mean_ms": 121.40784999646712,
+          "std_ms": 0.537089515341154
+        },
+        "unpack_decode": {
+          "mean_ms": 51.978329999838024,
+          "std_ms": 1.3953781232931004
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 219.51164999918547,
+          "std_ms": 1.3262803011592903
+        }
+      },
+      "int2_channelK": {
+        "serialized_bytes": 96108544,
+        "formula_bytes": 96108544,
+        "pack_encode": {
+          "mean_ms": 114.90291999652982,
+          "std_ms": 5.4758670961208225
+        },
+        "unpack_decode": {
+          "mean_ms": 49.96026999433525,
+          "std_ms": 1.172123558437471
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 214.79610999813303,
+          "std_ms": 4.156378694148973
+        }
+      },
+      "peak_allocated_gb_decode_with_unpack": 4.781635761260986
+    },
+    "L5217/B1": {
+      "context_tokens": 5217,
+      "fp16_bytes": 149581824,
+      "decode_step_fp16": {
+        "mean_ms": 92.25640000076964,
+        "std_ms": 11.540012411069325
+      },
+      "int4_tokenwise": {
+        "serialized_bytes": 42749952,
+        "formula_bytes": 42749952,
+        "pack_encode": {
+          "mean_ms": 56.48441000375897,
+          "std_ms": 4.311316688524894
+        },
+        "unpack_decode": {
+          "mean_ms": 37.59711999737192,
+          "std_ms": 5.579030503358081
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 152.2400199988624,
+          "std_ms": 15.09292626725076
+        }
+      },
+      "int4_channelK": {
+        "serialized_bytes": 42749952,
+        "formula_bytes": 42749952,
+        "pack_encode": {
+          "mean_ms": 64.09911999362521,
+          "std_ms": 8.634692467858098
+        },
+        "unpack_decode": {
+          "mean_ms": 32.668639995972626,
+          "std_ms": 3.141027224440264
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 128.18321000086144,
+          "std_ms": 18.076787624714058
+        }
+      },
+      "int2_channelK": {
+        "serialized_bytes": 24170496,
+        "formula_bytes": 24170496,
+        "pack_encode": {
+          "mean_ms": 59.7628799994709,
+          "std_ms": 5.043373379434121
+        },
+        "unpack_decode": {
+          "mean_ms": 37.250239998684265,
+          "std_ms": 6.814304819008402
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 122.22476000024471,
+          "std_ms": 15.118222616365834
+        }
+      },
+      "peak_allocated_gb_decode_with_unpack": 3.467641830444336
+    },
+    "L5217/B8": {
+      "context_tokens": 5217,
+      "fp16_bytes": 1196654592,
+      "decode_step_fp16": {
+        "mean_ms": 305.2405099995667,
+        "std_ms": 2.1081323887811507
+      },
+      "int4_tokenwise": {
+        "serialized_bytes": 341999616,
+        "formula_bytes": 341999616,
+        "pack_encode": {
+          "mean_ms": 275.1333899970632,
+          "std_ms": 4.523586765834238
+        },
+        "unpack_decode": {
+          "mean_ms": 152.59125000156928,
+          "std_ms": 0.3186623271591861
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 5744.715530000394,
+          "std_ms": 50.038664976842895
+        }
+      },
+      "int4_channelK": {
+        "serialized_bytes": 341999616,
+        "formula_bytes": 341999616,
+        "pack_encode": {
+          "mean_ms": 291.0297700029332,
+          "std_ms": 6.877985255450633
+        },
+        "unpack_decode": {
+          "mean_ms": 157.63949000102002,
+          "std_ms": 3.061658986092059
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 5497.674199999892,
+          "std_ms": 70.35866670784775
+        }
+      },
+      "int2_channelK": {
+        "serialized_bytes": 193363968,
+        "formula_bytes": 193363968,
+        "pack_encode": {
+          "mean_ms": 282.2196499968413,
+          "std_ms": 4.547653667129584
+        },
+        "unpack_decode": {
+          "mean_ms": 152.6386800018372,
+          "std_ms": 1.668967333377768
+        },
+        "decode_step_with_unpack": {
+          "mean_ms": 5608.531739996397,
+          "std_ms": 65.50195254941944
+        }
+      },
+      "peak_allocated_gb_decode_with_unpack": 6.5495991706848145
+    }
+  }
+}

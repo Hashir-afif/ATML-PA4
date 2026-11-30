@@ -1,0 +1,388 @@
+# PA4 pipeline manifest, read by scripts/pipeline.py (run through run_overnight.sh).
+#
+# Each step: id, run (arguments after the venv python), impl (file that must exist before the step is attempted),
+# after (dependency ids; globs allowed), outputs (paths/globs that must exist for the step to count as DONE),
+# est_min (estimated minutes on the RTX 4060 Laptop 8 GB; see README §4 for the assumptions behind each estimate).
+# matrix: expands {name} placeholders into one step per combination, so every training run is resumable on its own.
+#
+# Module and output names for steps whose impl does not exist yet are the PROPOSED layout from the setup plan;
+# they are fixed when each task is implemented (after its plan is approved). Estimates are refined after smoke tests.
+
+settings:
+  state_dir: results/_overnight
+  retries: 1                # one automatic retry per step after a failed attempt
+  retry_wait_s: 60
+  timeout_factor: 4         # kill a step that runs longer than 4 x est_min ...
+  min_timeout_min: 30       # ... but never sooner than 30 min
+  offline_after: setup_prefetch_models   # HF_HUB_OFFLINE=1 for every later step
+
+groups:
+  setup:  [setup]
+  night1: [setup, task1, task2a, task2b]
+  night2: [task2b_b3, task2c, task3, final]
+  all:    [setup, task1, task2a, task2b, task2b_b3, task2c, task3, final]
+
+phases:
+  # ----------------------------------------------------------------------------------------------------- setup
+  setup:
+    - id: setup_env_check
+      run: -m scripts.check_environment
+      impl: scripts/check_environment.py
+      outputs: [results/setup/environment.json]
+      est_min: 1
+    - id: setup_validate_supplied
+      run: -m scripts.validate_supplied
+      impl: scripts/validate_supplied.py
+      outputs: [results/setup/supplied_data_validation.json]
+      est_min: 3
+      note: data-repo checksums, validate_assets, unit tests, MQAR 9,216 invariant checks (saved)
+    - id: setup_data_public
+      run: external/atml-pa4-datasets/scripts/setup_data.py --public
+      after: [setup_validate_supplied]
+      outputs: [external/atml-pa4-datasets/data/local_source_revisions.json,
+                external/atml-pa4-datasets/data/public_locked/hellaswag_val_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/c4_calibration_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/c4_development_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/c4_validation_windows_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/wikitext2_test_windows_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/gsm8k_train_locked.jsonl.gz,
+                external/atml-pa4-datasets/data/public_locked/gsm8k_test_locked.jsonl.gz]
+      est_min: 2
+      timeout_min: 120
+      note: CPU + network; streams ~60k C4 train rows
+    - id: setup_data_check
+      run: external/atml-pa4-datasets/scripts/check_setup.py
+      after: [setup_data_public]
+      est_min: 1
+    - id: setup_prefetch_models
+      run: -m scripts.prefetch_models
+      impl: scripts/prefetch_models.py
+      after: [setup_data_public]
+      outputs: [results/setup/model_revisions.json]
+      est_min: 16
+      timeout_min: 120
+      note: Qwen2.5-1.5B, 1.5B-Instruct, 0.5B-Instruct at the locked revisions (~7.2 GB)
+    - id: setup_prefix_banks
+      run: -m task3_speculative.prefix_banks --bank supplied_recipe
+      impl: task3_speculative/prefix_banks.py
+      after: [setup_prefetch_models, setup_data_check]
+      outputs: [external/atml-pa4-datasets/data/prefix_banks/prefix_banks_locked.jsonl.gz]
+      est_min: 30
+      note: supplied setup_data.py recipe + seeding shim (its generator= kwarg fails on transformers 4.57.1)
+
+  # ----------------------------------------------------------------------------------------------------- task 1
+  task1:
+    - id: t1_tests
+      run: -m task1_compression.tests --config configs/task1.yaml
+      impl: task1_compression/tests.py
+      after: [setup_prefetch_models]
+      outputs: [results/task1/tests.json]
+      est_min: 1
+      note: eligible-matrix/tied-weight enumeration, quantizer+packing round trip, mask counts
+    - id: t1_baseline
+      run: -m task1_compression.baseline --config configs/task1.yaml
+      impl: task1_compression/baseline.py
+      after: [t1_tests]
+      outputs: [results/task1/conditions/fp16/summary.json]
+      est_min: 6
+      note: 2 PPL suites, HellaSwag 2,000, storage, prefill 512/2048, decode 64, peak memory
+    - id: t1_calibration
+      run: -m task1_compression.calibration --config configs/task1.yaml
+      impl: task1_compression/calibration.py
+      after: [t1_tests]
+      outputs: [results/task1/calibration/input_norms_summary.json]
+      est_min: 1
+      note: per-projection input-feature norms on the 128 C4 calibration sequences
+    - id: t1_p1_s{s}
+      matrix: {s: [25, 50, 75]}
+      run: -m task1_compression.prune --config configs/task1.yaml --method magnitude --sparsity {s}
+      impl: task1_compression/prune.py
+      after: [t1_baseline, t1_calibration]
+      outputs: ["results/task1/conditions/p1_magnitude_s{s}/summary.json"]
+      est_min: 5
+    - id: t1_p2_s{s}
+      matrix: {s: [25, 50, 75]}
+      run: -m task1_compression.prune --config configs/task1.yaml --method wanda --sparsity {s}
+      impl: task1_compression/prune.py
+      after: [t1_baseline, t1_calibration]
+      outputs: ["results/task1/conditions/p2_wanda_s{s}/summary.json"]
+      est_min: 5
+    - id: t1_p2_24
+      run: -m task1_compression.prune --config configs/task1.yaml --method wanda --sparsity 50 --pattern 2:4
+      impl: task1_compression/prune.py
+      after: [t1_baseline, t1_calibration]
+      outputs: [results/task1/conditions/p2_wanda_s50_2of4/summary.json]
+      est_min: 5
+    - id: t1_p3_sensitivity
+      run: -m task1_compression.sensitivity --config configs/task1.yaml --kind pruning
+      impl: task1_compression/sensitivity.py
+      after: [t1_calibration]
+      outputs: [results/task1/sensitivity/pruning_allocations.json]
+      est_min: 12
+      note: probes on calibration, candidate allocations selected on the 32-seq dev manifest, frozen before test
+    - id: t1_p3_s{s}
+      matrix: {s: [50, 75]}
+      run: -m task1_compression.prune --config configs/task1.yaml --method wanda_nonuniform --sparsity {s}
+      impl: task1_compression/prune.py
+      after: [t1_p3_sensitivity, t1_baseline]
+      outputs: ["results/task1/conditions/p3_nonuniform_s{s}/summary.json"]
+      est_min: 5
+    - id: t1_q1_b{b}
+      matrix: {b: [8, 4, 3]}
+      run: -m task1_compression.quantize --config configs/task1.yaml --method rtn --bits {b}
+      impl: task1_compression/quantize.py
+      after: [t1_baseline]
+      outputs: ["results/task1/conditions/q1_rtn_b{b}/summary.json"]
+      est_min: 5
+    - id: t1_q2_b{b}
+      matrix: {b: [8, 4, 3]}
+      run: -m task1_compression.quantize --config configs/task1.yaml --method awq --bits {b}
+      impl: task1_compression/quantize.py
+      after: [t1_baseline, t1_calibration]
+      outputs: ["results/task1/conditions/q2_awq_b{b}/summary.json"]
+      est_min: 8
+      note: scale-grid search on calibration activations + equivalence check before rounding
+    - id: t1_q3_sensitivity
+      run: -m task1_compression.sensitivity --config configs/task1.yaml --kind quantization
+      impl: task1_compression/sensitivity.py
+      after: [t1_q2_b8, t1_q2_b4, t1_q2_b3]
+      outputs: [results/task1/sensitivity/bit_allocations.json]
+      est_min: 15
+      note: includes AWQ scale search at 2 bits for the mixed-precision candidates
+    - id: t1_q3_{budget}
+      matrix: {budget: [int4, int3]}
+      run: -m task1_compression.quantize --config configs/task1.yaml --method awq_mixed --budget {budget}
+      impl: task1_compression/quantize.py
+      after: [t1_q3_sensitivity]
+      outputs: ["results/task1/conditions/q3_mixed_{budget}/summary.json"]
+      est_min: 6
+    - id: t1_analysis
+      run: -m task1_compression.analysis --config configs/task1.yaml
+      impl: task1_compression/analysis.py
+      after: [t1_p1_s*, t1_p2_s*, t1_p2_24, t1_p3_s*, t1_q1_b*, t1_q2_b*, t1_q3_int*]
+      outputs: [results/task1/task1_results.json]
+      est_min: 2
+      always_rerun: true
+      note: consolidated JSON, paired bootstrap P3-P2 / Q3-Q2, trade-off and sensitivity figures
+
+  # ----------------------------------------------------------------------------------------------------- task 2A
+  task2a:
+    - id: t2a_correctness
+      run: -m task2_attention.exact_attention --config configs/task2.yaml --part correctness
+      impl: task2_attention/exact_attention.py
+      after: [setup_env_check]
+      outputs: [results/task2/partA/correctness.json]
+      est_min: 10
+    - id: t2a_benchmark
+      run: -m task2_attention.exact_attention --config configs/task2.yaml --part benchmark
+      impl: task2_attention/exact_attention.py
+      after: [t2a_correctness]
+      outputs: [results/task2/partA/benchmark.json]
+      est_min: 30
+      note: L 256..8192 x FP16/FP32 x dense/tiled/SDPA, 10 warmed reps, fwd and fwd+bwd; OOM recorded
+
+  # ----------------------------------------------------------------------------------------------------- task 2B
+  task2b:
+    - id: t2b_audit
+      run: -m task2_attention.mqar_data --config configs/task2.yaml
+      impl: task2_attention/mqar_data.py
+      after: [setup_validate_supplied]
+      outputs: [results/task2/partB/mqar_audit.json]
+      est_min: 10
+      note: regime/distance-bin checks on train/dev/test streams, cached training streams
+    - id: t2b_train_{run}_s{seed}
+      matrix:
+        run: [dense_K4_mixed, dense_K8_mixed, dense_K16_mixed, dense_K16_near,
+              window_K4_near, window_K8_near, window_K16_near, window_K16_mixed,
+              linear_K4_mixed, linear_K8_mixed, linear_K16_mixed,
+              dilated_K4_mixed, dilated_K16_mixed]
+        seed: [6304, 6305, 6306]
+      run: -m task2_attention.mqar_train --config configs/task2.yaml --run {run} --seed {seed}
+      impl: task2_attention/mqar_train.py
+      after: [t2b_audit]
+      outputs: ["results/task2/partB/runs/{run}/seed{seed}/summary.json"]
+      est_min: 3
+    - id: t2b_mask_control
+      run: -m task2_attention.mqar_eval --config configs/task2.yaml --control test_time_window
+      impl: task2_attention/mqar_eval.py
+      after: [t2b_train_dense_*]
+      outputs: [results/task2/partB/mask_control.json]
+      est_min: 5
+    - id: t2b_forward_sweep
+      run: -m task2_attention.mqar_eval --config configs/task2.yaml --control forward_sweep
+      impl: task2_attention/mqar_eval.py
+      after: [t2b_audit]
+      outputs: [results/task2/partB/forward_sweep.json]
+      est_min: 15
+
+  task2b_b3:
+    - id: t2b_b3_dev
+      run: -m task2_attention.mqar_train --config configs/task2.yaml --run b3_dev_selection
+      impl: task2_attention/mqar_train.py
+      after: [t2b_train_*]
+      outputs: [results/task2/partB/b3_selection.json]
+      est_min: 20
+      note: needs the approved B3 intervention + written prediction in configs/task2.yaml
+    - id: t2b_b3_s{seed}
+      matrix: {seed: [6304, 6305, 6306]}
+      run: -m task2_attention.mqar_train --config configs/task2.yaml --run b3_K16 --seed {seed}
+      impl: task2_attention/mqar_train.py
+      after: [t2b_b3_dev]
+      outputs: ["results/task2/partB/runs/b3_K16/seed{seed}/summary.json"]
+      est_min: 4
+    - id: t2b_analysis
+      run: -m task2_attention.analysis --config configs/task2.yaml --part B
+      impl: task2_attention/analysis.py
+      after: [t2b_b3_s*, t2b_mask_control, t2b_forward_sweep]
+      outputs: [results/task2/partB/partB_results.json]
+      est_min: 5
+      always_rerun: true
+
+  # ----------------------------------------------------------------------------------------------------- task 2C
+  task2c:
+    - id: t2c_c1_validate
+      run: -m task2_attention.kv_cache --config configs/task2.yaml --stage c1
+      impl: task2_attention/kv_cache.py
+      after: [setup_prefetch_models]
+      outputs: [results/task2/partC/c1_validation.json, results/task2/partC/reference/per_prompt.jsonl]
+      est_min: 25
+      note: split-prefill vs full forward, 100% retention, RoPE ids, FP16 reference on all 180 prompts
+    - id: t2c_{policy}
+      matrix: {policy: [sink_recent, question_aware, int4_tokenwise, int4_channelK, hybrid_int2]}
+      run: -m task2_attention.kv_cache --config configs/task2.yaml --stage evaluate --policy {policy}
+      impl: task2_attention/kv_cache.py
+      after: [t2c_c1_validate]
+      outputs: ["results/task2/partC/{policy}/per_prompt.jsonl"]
+      est_min: 20
+    - id: t2c_codec_bench
+      run: -m task2_attention.kv_cache --config configs/task2.yaml --stage codec_benchmark
+      impl: task2_attention/kv_cache.py
+      after: [t2c_c1_validate]
+      outputs: [results/task2/partC/codec_benchmark.json]
+      est_min: 20
+    - id: t2c_analysis
+      run: -m task2_attention.analysis --config configs/task2.yaml --part C
+      impl: task2_attention/analysis.py
+      after: [t2c_sink_recent, t2c_question_aware, t2c_int4_tokenwise, t2c_int4_channelK, t2c_hybrid_int2,
+              t2c_codec_bench]
+      outputs: [results/task2/partC/partC_results.json]
+      est_min: 5
+      always_rerun: true
+
+  # ----------------------------------------------------------------------------------------------------- task 3
+  task3:
+    - id: t3_sampler_tests
+      run: -m task3_speculative.validate_sampler --config configs/task3.yaml
+      impl: task3_speculative/validate_sampler.py
+      after: [setup_prefetch_models]
+      outputs: [results/task3/sampler_validation.json]
+      est_min: 10
+      note: 100k-sequence Markov chi-squared (+ negative control), rollback/bonus/EOS, real-model cache checks
+    - id: t3_baseline
+      run: -m task3_speculative.speculate --config configs/task3.yaml --stage baseline
+      impl: task3_speculative/speculate.py
+      after: [t3_sampler_tests]
+      outputs: [results/task3/baseline/summary.json]
+      est_min: 45
+    - id: t3_spec_bank
+      run: -m task3_speculative.prefix_banks --config configs/task3.yaml --bank exact_spec_original_gamma4
+      impl: task3_speculative/prefix_banks.py
+      after: [t3_sampler_tests, setup_prefix_banks]
+      outputs: [results/task3/banks/exact_spec_original_gamma4.jsonl.gz]
+      est_min: 20
+    - id: t3_teacher_pool
+      run: -m task3_speculative.distill --config configs/task3.yaml --stage teacher_pool
+      impl: task3_speculative/distill.py
+      after: [setup_prefetch_models]
+      outputs: [results/task3/training/teacher_pool.jsonl]
+      est_min: 5
+    - id: t3_train_{method}_s{seed}
+      matrix: {method: ["off", "on"], seed: [6304, 6305]}
+      run: -m task3_speculative.distill --config configs/task3.yaml --stage train --method {method} --seed {seed}
+      impl: task3_speculative/distill.py
+      after: [t3_teacher_pool]
+      outputs: ["results/task3/training/{method}_s{seed}/summary.json"]
+      est_min: 45
+      timeout_min: 180
+      note: measured 2026-11-26 - off ~7 min, on ~80 min (unbatched student rollouts dominate)
+    - id: t3_merge
+      run: -m task3_speculative.distill --config configs/task3.yaml --stage merge
+      impl: task3_speculative/distill.py
+      after: [t3_train_*]
+      outputs: [results/task3/training/merge_check.json]
+      est_min: 5
+    - id: t3_student_banks
+      run: -m task3_speculative.prefix_banks --config configs/task3.yaml --bank students
+      impl: task3_speculative/prefix_banks.py
+      after: [t3_merge]
+      outputs: [results/task3/banks/students_manifest.json]
+      est_min: 55
+    - id: t3_dist_compare
+      run: -m task3_speculative.distribution --config configs/task3.yaml
+      impl: task3_speculative/distribution.py
+      after: [t3_student_banks, t3_spec_bank]
+      outputs: [results/task3/distribution/summary.json]
+      est_min: 15
+    - id: t3_spec_eval_{draft}
+      matrix: {draft: [original, off_s6304, off_s6305, on_s6304, on_s6305]}
+      run: -m task3_speculative.speculate --config configs/task3.yaml --stage evaluate --draft {draft}
+      impl: task3_speculative/speculate.py
+      after: [t3_merge, t3_baseline]
+      outputs: ["results/task3/spec_eval/{draft}/summary.json"]
+      est_min: 45
+      note: 120 prompts x gamma {2,4} x 2 paired reps + adjacent target-only, 64-token EOS-aware
+    - id: t3_fixed64
+      run: -m task3_speculative.speculate --config configs/task3.yaml --stage fixed64
+      impl: task3_speculative/speculate.py
+      after: [t3_merge]
+      outputs: [results/task3/fixed64/summary.json]
+      est_min: 30
+    - id: t3_unmerged_timing
+      run: -m task3_speculative.speculate --config configs/task3.yaml --stage unmerged
+      impl: task3_speculative/speculate.py
+      after: [t3_merge]
+      outputs: [results/task3/unmerged/summary.json]
+      est_min: 10
+    - id: t3_answer_quality
+      run: -m task3_speculative.answer_quality --config configs/task3.yaml
+      impl: task3_speculative/answer_quality.py
+      after: [t3_merge]
+      outputs: [results/task3/answer_quality/summary.json]
+      est_min: 12
+    - id: t3_cost_model
+      run: -m task3_speculative.cost_model --config configs/task3.yaml
+      impl: task3_speculative/cost_model.py
+      after: [t3_merge]
+      outputs: [results/task3/cost_model.json]
+      est_min: 8
+      note: c and v for all drafts measured interleaved in one process (per-run costs drifted with GPU state)
+    - id: t3_consistency
+      run: -m task3_speculative.consistency_check --config configs/task3.yaml
+      impl: task3_speculative/consistency_check.py
+      after: [t3_dist_compare]
+      outputs: [results/task3/distribution/consistency_prompt_paired.json]
+      est_min: 1
+    - id: t3_analysis
+      run: -m task3_speculative.analysis --config configs/task3.yaml
+      impl: task3_speculative/analysis.py
+      after: [t3_spec_eval_*, t3_dist_compare, t3_fixed64, t3_unmerged_timing, t3_answer_quality, t3_cost_model,
+              t3_consistency]
+      outputs: [results/task3/task3_results.json]
+      est_min: 10
+      always_rerun: true
+
+  # ----------------------------------------------------------------------------------------------------- final
+  final:
+    - id: leakage_check
+      run: -m scripts.leakage_check
+      impl: scripts/leakage_check.py
+      after: [setup_data_public]
+      outputs: [results/leakage_check.json]
+      est_min: 5
+      always_rerun: true
+    - id: merge_results
+      run: -m scripts.merge_results
+      impl: scripts/merge_results.py
+      outputs: [results/all_results.json]
+      est_min: 1
+      always_rerun: true

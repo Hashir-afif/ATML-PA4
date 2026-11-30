@@ -1,0 +1,21 @@
+# Python 3.12. Install with uv (scripts/setup_env.sh does exactly this):
+#   uv venv --python 3.12
+#   uv pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
+# The manual (Shared Experimental Conventions) pins transformers==4.57.1 and huggingface_hub==0.36.2; no separate
+# course environment lock was released (the data repo ships only requirements-public.txt), so the remaining pins are
+# the stack verified on this RTX 4060 Laptop in PA3. The exact resolved set is frozen to requirements.lock.txt.
+torch==2.11.0+cu128
+transformers==4.57.1
+huggingface_hub==0.36.2
+tokenizers==0.22.1
+accelerate==1.15.0
+safetensors==0.8.0
+peft==0.21.2
+datasets==4.8.5
+numpy==2.5.4
+scipy==1.18.1
+pandas>=2.0
+matplotlib==3.11.2
+pyyaml==6.0.3
+tqdm>=4.66
+psutil>=5.9

@@ -1,0 +1,21 @@
+[2026-11-27 12:10:12] cost model rep 1/20, peak 3.88 GB
+[2026-11-27 12:10:32] cost model rep 2/20, peak 3.88 GB
+[2026-11-27 12:10:49] cost model rep 3/20, peak 3.88 GB
+[2026-11-27 12:11:06] cost model rep 4/20, peak 3.88 GB
+[2026-11-27 12:11:24] cost model rep 5/20, peak 3.88 GB
+[2026-11-27 12:11:41] cost model rep 6/20, peak 3.88 GB
+[2026-11-27 12:11:57] cost model rep 7/20, peak 3.88 GB
+[2026-11-27 12:12:14] cost model rep 8/20, peak 3.88 GB
+[2026-11-27 12:12:32] cost model rep 9/20, peak 3.88 GB
+[2026-11-27 12:12:50] cost model rep 10/20, peak 3.88 GB
+[2026-11-27 12:13:14] cost model rep 11/20, peak 3.88 GB
+[2026-11-27 12:13:36] cost model rep 12/20, peak 3.88 GB
+[2026-11-27 12:13:55] cost model rep 13/20, peak 3.88 GB
+[2026-11-27 12:14:11] cost model rep 14/20, peak 3.88 GB
+[2026-11-27 12:14:28] cost model rep 15/20, peak 3.88 GB
+[2026-11-27 12:14:44] cost model rep 16/20, peak 3.88 GB
+[2026-11-27 12:15:00] cost model rep 17/20, peak 3.88 GB
+[2026-11-27 12:15:17] cost model rep 18/20, peak 3.88 GB
+[2026-11-27 12:15:33] cost model rep 19/20, peak 3.88 GB
+[2026-11-27 12:15:57] cost model rep 20/20, peak 3.88 GB
+[2026-11-27 12:15:57] pooled: {'original': {'c_mean_over_contexts': 0.8743415334456324}, 'off_s6304': {'c_mean_over_contexts': 0.8687761404521702}, 'off_s6305': {'c_mean_over_contexts': 0.8386469181790154}, 'on_s6304': {'c_mean_over_contexts': 0.8509925360688182}, 'on_s6305': {'c_mean_over_contexts': 0.8403003887369853}, 'v_gamma2_mean': 0.919059406257776, 'v_gamma4_mean': 0.9064345111307626}

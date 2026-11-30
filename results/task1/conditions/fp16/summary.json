@@ -1,0 +1,110 @@
+{
+  "condition": "fp16",
+  "model": {
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "sdpa": {
+    "flash_available": false,
+    "flash_enabled": true,
+    "mem_efficient_enabled": true,
+    "math_enabled": true,
+    "cudnn_enabled": true
+  },
+  "storage": {
+    "params": {
+      "unique_params": 1543714304,
+      "eligible_params": 1310195712,
+      "other_params": 233518592,
+      "tied_embeddings": true,
+      "named_params_with_duplicates": 1777088000
+    },
+    "eligible_nonzeros": 1310192798,
+    "eligible_nonzero_fraction": 0.9999977759047955,
+    "fp16_dense_bytes": 3087428608,
+    "other_fp16_bytes": 467037184,
+    "eligible_bytes": 2620391424,
+    "total_bytes": 3087428608
+  },
+  "method": "unchanged FP16 baseline",
+  "ppl_wikitext2": {
+    "N_scored_tokens": 50000,
+    "n_windows": 437,
+    "mean_nll": 2.7791958877944944,
+    "ppl": 16.10606465639668
+  },
+  "ppl_c4_val": {
+    "N_scored_tokens": 50000,
+    "n_windows": 177,
+    "mean_nll": 2.705481470489502,
+    "ppl": 14.961518486290148
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.5045,
+    "acc_norm": 0.6945,
+    "task": "hellaswag (lm-eval-harness v1.0 preprocessing, zero-shot, target delimiter ' ')",
+    "seconds": 162.8955970001407,
+    "first512": {
+      "acc": 0.462890625,
+      "acc_norm": 0.583984375
+    }
+  },
+  "latency": {
+    "unit": "seconds",
+    "repetitions": 5,
+    "warmup": 2,
+    "execution": "dense FP16 kernels (zeros / fake-quantized weights are NOT accelerated)",
+    "prefill_512": {
+      "mean": 0.08588211997412146,
+      "std": 0.005306364463989895,
+      "all": [
+        0.09646039991639555,
+        0.08401550003327429,
+        0.08315299986861646,
+        0.08306370000354946,
+        0.0827180000487715
+      ],
+      "peak_allocated_gb": 3.045440196990967
+    },
+    "prefill_2048": {
+      "mean": 0.5872507399879396,
+      "std": 0.000408160161035791,
+      "all": [
+        0.5870562999043614,
+        0.5879731997847557,
+        0.5868366002105176,
+        0.5874119999352843,
+        0.586975600104779
+      ],
+      "peak_allocated_gb": 3.5257983207702637
+    },
+    "decode_64": {
+      "mean": 4.909503480000422,
+      "std": 0.1847081129995816,
+      "all": [
+        4.944131899857894,
+        5.1960162001196295,
+        4.618104400113225,
+        4.9257856998592615,
+        4.863479200052097
+      ],
+      "per_token_mean": 0.07671099187500659,
+      "peak_allocated_gb": 3.0536060333251953
+    }
+  }
+}

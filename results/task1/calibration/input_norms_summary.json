@@ -1,0 +1,989 @@
+{
+  "n_sequences": 128,
+  "n_tokens": 65536,
+  "sample_tokens": 2048,
+  "sample_seed": 6304,
+  "seconds": 15.646521400194615,
+  "projections": {
+    "0.q_proj": {
+      "norm_mean": 100.82742309570312,
+      "norm_max": 3072.586181640625,
+      "norm_max_over_median": 36.19452667236328
+    },
+    "0.k_proj": {
+      "norm_mean": 100.82742309570312,
+      "norm_max": 3072.586181640625,
+      "norm_max_over_median": 36.19452667236328
+    },
+    "0.v_proj": {
+      "norm_mean": 100.82742309570312,
+      "norm_max": 3072.586181640625,
+      "norm_max_over_median": 36.19452667236328
+    },
+    "0.o_proj": {
+      "norm_mean": 59.19243240356445,
+      "norm_max": 767.2289428710938,
+      "norm_max_over_median": 12.885480880737305
+    },
+    "0.gate_proj": {
+      "norm_mean": 69.82215881347656,
+      "norm_max": 1040.4224853515625,
+      "norm_max_over_median": 18.204635620117188
+    },
+    "0.up_proj": {
+      "norm_mean": 69.82215881347656,
+      "norm_max": 1040.4224853515625,
+      "norm_max_over_median": 18.204635620117188
+    },
+    "0.down_proj": {
+      "norm_mean": 25.267709732055664,
+      "norm_max": 779.9127807617188,
+      "norm_max_over_median": 36.66208267211914
+    },
+    "1.q_proj": {
+      "norm_mean": 74.53858184814453,
+      "norm_max": 1156.2578125,
+      "norm_max_over_median": 18.409317016601562
+    },
+    "1.k_proj": {
+      "norm_mean": 74.53858184814453,
+      "norm_max": 1156.2578125,
+      "norm_max_over_median": 18.409317016601562
+    },
+    "1.v_proj": {
+      "norm_mean": 74.53858184814453,
+      "norm_max": 1156.2578125,
+      "norm_max_over_median": 18.409317016601562
+    },
+    "1.o_proj": {
+      "norm_mean": 34.436832427978516,
+      "norm_max": 715.6919555664062,
+      "norm_max_over_median": 25.39713478088379
+    },
+    "1.gate_proj": {
+      "norm_mean": 271.4635009765625,
+      "norm_max": 10789.2978515625,
+      "norm_max_over_median": 49.5562744140625
+    },
+    "1.up_proj": {
+      "norm_mean": 271.4635009765625,
+      "norm_max": 10789.2978515625,
+      "norm_max_over_median": 49.5562744140625
+    },
+    "1.down_proj": {
+      "norm_mean": 33.33590316772461,
+      "norm_max": 50939.18359375,
+      "norm_max_over_median": 2816.0556640625
+    },
+    "2.q_proj": {
+      "norm_mean": 123.08197021484375,
+      "norm_max": 2455.56787109375,
+      "norm_max_over_median": 23.63524055480957
+    },
+    "2.k_proj": {
+      "norm_mean": 123.08197021484375,
+      "norm_max": 2455.56787109375,
+      "norm_max_over_median": 23.63524055480957
+    },
+    "2.v_proj": {
+      "norm_mean": 123.08197021484375,
+      "norm_max": 2455.56787109375,
+      "norm_max_over_median": 23.63524055480957
+    },
+    "2.o_proj": {
+      "norm_mean": 40.038509368896484,
+      "norm_max": 229.54896545410156,
+      "norm_max_over_median": 6.325179100036621
+    },
+    "2.gate_proj": {
+      "norm_mean": 228.78074645996094,
+      "norm_max": 5966.615234375,
+      "norm_max_over_median": 33.66653823852539
+    },
+    "2.up_proj": {
+      "norm_mean": 228.78074645996094,
+      "norm_max": 5966.615234375,
+      "norm_max_over_median": 33.66653823852539
+    },
+    "2.down_proj": {
+      "norm_mean": 44.977909088134766,
+      "norm_max": 31570.224609375,
+      "norm_max_over_median": 1100.2584228515625
+    },
+    "3.q_proj": {
+      "norm_mean": 119.54627227783203,
+      "norm_max": 2783.6171875,
+      "norm_max_over_median": 29.72985076904297
+    },
+    "3.k_proj": {
+      "norm_mean": 119.54627227783203,
+      "norm_max": 2783.6171875,
+      "norm_max_over_median": 29.72985076904297
+    },
+    "3.v_proj": {
+      "norm_mean": 119.54627227783203,
+      "norm_max": 2783.6171875,
+      "norm_max_over_median": 29.72985076904297
+    },
+    "3.o_proj": {
+      "norm_mean": 47.8128776550293,
+      "norm_max": 406.62530517578125,
+      "norm_max_over_median": 9.284912109375
+    },
+    "3.gate_proj": {
+      "norm_mean": 190.7574005126953,
+      "norm_max": 4574.66943359375,
+      "norm_max_over_median": 29.528202056884766
+    },
+    "3.up_proj": {
+      "norm_mean": 190.7574005126953,
+      "norm_max": 4574.66943359375,
+      "norm_max_over_median": 29.528202056884766
+    },
+    "3.down_proj": {
+      "norm_mean": 37.76536178588867,
+      "norm_max": 3498.512451171875,
+      "norm_max_over_median": 111.42366790771484
+    },
+    "4.q_proj": {
+      "norm_mean": 137.98965454101562,
+      "norm_max": 3105.34375,
+      "norm_max_over_median": 28.732946395874023
+    },
+    "4.k_proj": {
+      "norm_mean": 137.98965454101562,
+      "norm_max": 3105.34375,
+      "norm_max_over_median": 28.732946395874023
+    },
+    "4.v_proj": {
+      "norm_mean": 137.98965454101562,
+      "norm_max": 3105.34375,
+      "norm_max_over_median": 28.732946395874023
+    },
+    "4.o_proj": {
+      "norm_mean": 48.99338912963867,
+      "norm_max": 299.1515197753906,
+      "norm_max_over_median": 6.36210823059082
+    },
+    "4.gate_proj": {
+      "norm_mean": 163.04942321777344,
+      "norm_max": 3489.57421875,
+      "norm_max_over_median": 25.085590362548828
+    },
+    "4.up_proj": {
+      "norm_mean": 163.04942321777344,
+      "norm_max": 3489.57421875,
+      "norm_max_over_median": 25.085590362548828
+    },
+    "4.down_proj": {
+      "norm_mean": 43.15885925292969,
+      "norm_max": 1909.7545166015625,
+      "norm_max_over_median": 47.373291015625
+    },
+    "5.q_proj": {
+      "norm_mean": 135.53611755371094,
+      "norm_max": 3073.419677734375,
+      "norm_max_over_median": 28.692716598510742
+    },
+    "5.k_proj": {
+      "norm_mean": 135.53611755371094,
+      "norm_max": 3073.419677734375,
+      "norm_max_over_median": 28.692716598510742
+    },
+    "5.v_proj": {
+      "norm_mean": 135.53611755371094,
+      "norm_max": 3073.419677734375,
+      "norm_max_over_median": 28.692716598510742
+    },
+    "5.o_proj": {
+      "norm_mean": 58.759613037109375,
+      "norm_max": 669.0357666015625,
+      "norm_max_over_median": 14.184978485107422
+    },
+    "5.gate_proj": {
+      "norm_mean": 229.2484893798828,
+      "norm_max": 4487.076171875,
+      "norm_max_over_median": 22.69012451171875
+    },
+    "5.up_proj": {
+      "norm_mean": 229.2484893798828,
+      "norm_max": 4487.076171875,
+      "norm_max_over_median": 22.69012451171875
+    },
+    "5.down_proj": {
+      "norm_mean": 37.58795928955078,
+      "norm_max": 2410.2529296875,
+      "norm_max_over_median": 76.61949920654297
+    },
+    "6.q_proj": {
+      "norm_mean": 131.79461669921875,
+      "norm_max": 3250.593994140625,
+      "norm_max_over_median": 35.94813919067383
+    },
+    "6.k_proj": {
+      "norm_mean": 131.79461669921875,
+      "norm_max": 3250.593994140625,
+      "norm_max_over_median": 35.94813919067383
+    },
+    "6.v_proj": {
+      "norm_mean": 131.79461669921875,
+      "norm_max": 3250.593994140625,
+      "norm_max_over_median": 35.94813919067383
+    },
+    "6.o_proj": {
+      "norm_mean": 46.71607971191406,
+      "norm_max": 644.499755859375,
+      "norm_max_over_median": 16.538915634155273
+    },
+    "6.gate_proj": {
+      "norm_mean": 130.60519409179688,
+      "norm_max": 1619.4710693359375,
+      "norm_max_over_median": 13.860170364379883
+    },
+    "6.up_proj": {
+      "norm_mean": 130.60519409179688,
+      "norm_max": 1619.4710693359375,
+      "norm_max_over_median": 13.860170364379883
+    },
+    "6.down_proj": {
+      "norm_mean": 42.6850700378418,
+      "norm_max": 188.1889190673828,
+      "norm_max_over_median": 4.740388870239258
+    },
+    "7.q_proj": {
+      "norm_mean": 111.37357330322266,
+      "norm_max": 2599.009521484375,
+      "norm_max_over_median": 29.85112762451172
+    },
+    "7.k_proj": {
+      "norm_mean": 111.37357330322266,
+      "norm_max": 2599.009521484375,
+      "norm_max_over_median": 29.85112762451172
+    },
+    "7.v_proj": {
+      "norm_mean": 111.37357330322266,
+      "norm_max": 2599.009521484375,
+      "norm_max_over_median": 29.85112762451172
+    },
+    "7.o_proj": {
+      "norm_mean": 61.001129150390625,
+      "norm_max": 353.2752685546875,
+      "norm_max_over_median": 6.417288780212402
+    },
+    "7.gate_proj": {
+      "norm_mean": 122.89926147460938,
+      "norm_max": 1542.2506103515625,
+      "norm_max_over_median": 14.039875984191895
+    },
+    "7.up_proj": {
+      "norm_mean": 122.89926147460938,
+      "norm_max": 1542.2506103515625,
+      "norm_max_over_median": 14.039875984191895
+    },
+    "7.down_proj": {
+      "norm_mean": 40.627655029296875,
+      "norm_max": 187.93898010253906,
+      "norm_max_over_median": 4.994289875030518
+    },
+    "8.q_proj": {
+      "norm_mean": 140.21852111816406,
+      "norm_max": 3070.86572265625,
+      "norm_max_over_median": 28.387168884277344
+    },
+    "8.k_proj": {
+      "norm_mean": 140.21852111816406,
+      "norm_max": 3070.86572265625,
+      "norm_max_over_median": 28.387168884277344
+    },
+    "8.v_proj": {
+      "norm_mean": 140.21852111816406,
+      "norm_max": 3070.86572265625,
+      "norm_max_over_median": 28.387168884277344
+    },
+    "8.o_proj": {
+      "norm_mean": 61.85268020629883,
+      "norm_max": 577.1112060546875,
+      "norm_max_over_median": 10.093165397644043
+    },
+    "8.gate_proj": {
+      "norm_mean": 124.1640853881836,
+      "norm_max": 1580.0960693359375,
+      "norm_max_over_median": 14.047090530395508
+    },
+    "8.up_proj": {
+      "norm_mean": 124.1640853881836,
+      "norm_max": 1580.0960693359375,
+      "norm_max_over_median": 14.047090530395508
+    },
+    "8.down_proj": {
+      "norm_mean": 40.0060920715332,
+      "norm_max": 132.77203369140625,
+      "norm_max_over_median": 3.539945602416992
+    },
+    "9.q_proj": {
+      "norm_mean": 133.06837463378906,
+      "norm_max": 3225.970947265625,
+      "norm_max_over_median": 30.67487907409668
+    },
+    "9.k_proj": {
+      "norm_mean": 133.06837463378906,
+      "norm_max": 3225.970947265625,
+      "norm_max_over_median": 30.67487907409668
+    },
+    "9.v_proj": {
+      "norm_mean": 133.06837463378906,
+      "norm_max": 3225.970947265625,
+      "norm_max_over_median": 30.67487907409668
+    },
+    "9.o_proj": {
+      "norm_mean": 60.11886215209961,
+      "norm_max": 410.54632568359375,
+      "norm_max_over_median": 7.643476486206055
+    },
+    "9.gate_proj": {
+      "norm_mean": 120.48391723632812,
+      "norm_max": 1487.5157470703125,
+      "norm_max_over_median": 13.524412155151367
+    },
+    "9.up_proj": {
+      "norm_mean": 120.48391723632812,
+      "norm_max": 1487.5157470703125,
+      "norm_max_over_median": 13.524412155151367
+    },
+    "9.down_proj": {
+      "norm_mean": 38.26438903808594,
+      "norm_max": 157.44598388671875,
+      "norm_max_over_median": 4.323291301727295
+    },
+    "10.q_proj": {
+      "norm_mean": 139.2617950439453,
+      "norm_max": 2687.08740234375,
+      "norm_max_over_median": 21.791460037231445
+    },
+    "10.k_proj": {
+      "norm_mean": 139.2617950439453,
+      "norm_max": 2687.08740234375,
+      "norm_max_over_median": 21.791460037231445
+    },
+    "10.v_proj": {
+      "norm_mean": 139.2617950439453,
+      "norm_max": 2687.08740234375,
+      "norm_max_over_median": 21.791460037231445
+    },
+    "10.o_proj": {
+      "norm_mean": 75.66967010498047,
+      "norm_max": 351.7379150390625,
+      "norm_max_over_median": 5.516521453857422
+    },
+    "10.gate_proj": {
+      "norm_mean": 116.5976791381836,
+      "norm_max": 1475.6141357421875,
+      "norm_max_over_median": 13.860570907592773
+    },
+    "10.up_proj": {
+      "norm_mean": 116.5976791381836,
+      "norm_max": 1475.6141357421875,
+      "norm_max_over_median": 13.860570907592773
+    },
+    "10.down_proj": {
+      "norm_mean": 37.05723190307617,
+      "norm_max": 208.45819091796875,
+      "norm_max_over_median": 5.967889308929443
+    },
+    "11.q_proj": {
+      "norm_mean": 136.5706329345703,
+      "norm_max": 3389.1064453125,
+      "norm_max_over_median": 29.37122917175293
+    },
+    "11.k_proj": {
+      "norm_mean": 136.5706329345703,
+      "norm_max": 3389.1064453125,
+      "norm_max_over_median": 29.37122917175293
+    },
+    "11.v_proj": {
+      "norm_mean": 136.5706329345703,
+      "norm_max": 3389.1064453125,
+      "norm_max_over_median": 29.37122917175293
+    },
+    "11.o_proj": {
+      "norm_mean": 81.49688720703125,
+      "norm_max": 369.450439453125,
+      "norm_max_over_median": 5.424501895904541
+    },
+    "11.gate_proj": {
+      "norm_mean": 113.41207885742188,
+      "norm_max": 1564.9173583984375,
+      "norm_max_over_median": 15.075934410095215
+    },
+    "11.up_proj": {
+      "norm_mean": 113.41207885742188,
+      "norm_max": 1564.9173583984375,
+      "norm_max_over_median": 15.075934410095215
+    },
+    "11.down_proj": {
+      "norm_mean": 36.19649887084961,
+      "norm_max": 233.65419006347656,
+      "norm_max_over_median": 6.903477668762207
+    },
+    "12.q_proj": {
+      "norm_mean": 150.3092041015625,
+      "norm_max": 2735.46826171875,
+      "norm_max_over_median": 21.628856658935547
+    },
+    "12.k_proj": {
+      "norm_mean": 150.3092041015625,
+      "norm_max": 2735.46826171875,
+      "norm_max_over_median": 21.628856658935547
+    },
+    "12.v_proj": {
+      "norm_mean": 150.3092041015625,
+      "norm_max": 2735.46826171875,
+      "norm_max_over_median": 21.628856658935547
+    },
+    "12.o_proj": {
+      "norm_mean": 66.11727142333984,
+      "norm_max": 480.2768249511719,
+      "norm_max_over_median": 8.493719100952148
+    },
+    "12.gate_proj": {
+      "norm_mean": 110.27233123779297,
+      "norm_max": 1468.3465576171875,
+      "norm_max_over_median": 14.486234664916992
+    },
+    "12.up_proj": {
+      "norm_mean": 110.27233123779297,
+      "norm_max": 1468.3465576171875,
+      "norm_max_over_median": 14.486234664916992
+    },
+    "12.down_proj": {
+      "norm_mean": 34.388336181640625,
+      "norm_max": 188.96180725097656,
+      "norm_max_over_median": 5.957328796386719
+    },
+    "13.q_proj": {
+      "norm_mean": 124.29512786865234,
+      "norm_max": 2367.001953125,
+      "norm_max_over_median": 21.897212982177734
+    },
+    "13.k_proj": {
+      "norm_mean": 124.29512786865234,
+      "norm_max": 2367.001953125,
+      "norm_max_over_median": 21.897212982177734
+    },
+    "13.v_proj": {
+      "norm_mean": 124.29512786865234,
+      "norm_max": 2367.001953125,
+      "norm_max_over_median": 21.897212982177734
+    },
+    "13.o_proj": {
+      "norm_mean": 77.9250259399414,
+      "norm_max": 481.77398681640625,
+      "norm_max_over_median": 7.814043045043945
+    },
+    "13.gate_proj": {
+      "norm_mean": 108.0511245727539,
+      "norm_max": 1382.89013671875,
+      "norm_max_over_median": 13.72149658203125
+    },
+    "13.up_proj": {
+      "norm_mean": 108.0511245727539,
+      "norm_max": 1382.89013671875,
+      "norm_max_over_median": 13.72149658203125
+    },
+    "13.down_proj": {
+      "norm_mean": 32.08879852294922,
+      "norm_max": 156.0720977783203,
+      "norm_max_over_median": 5.173130035400391
+    },
+    "14.q_proj": {
+      "norm_mean": 167.68251037597656,
+      "norm_max": 3294.57373046875,
+      "norm_max_over_median": 24.169692993164062
+    },
+    "14.k_proj": {
+      "norm_mean": 167.68251037597656,
+      "norm_max": 3294.57373046875,
+      "norm_max_over_median": 24.169692993164062
+    },
+    "14.v_proj": {
+      "norm_mean": 167.68251037597656,
+      "norm_max": 3294.57373046875,
+      "norm_max_over_median": 24.169692993164062
+    },
+    "14.o_proj": {
+      "norm_mean": 58.76755142211914,
+      "norm_max": 596.5587158203125,
+      "norm_max_over_median": 12.697012901306152
+    },
+    "14.gate_proj": {
+      "norm_mean": 112.62972259521484,
+      "norm_max": 1426.608154296875,
+      "norm_max_over_median": 13.483814239501953
+    },
+    "14.up_proj": {
+      "norm_mean": 112.62972259521484,
+      "norm_max": 1426.608154296875,
+      "norm_max_over_median": 13.483814239501953
+    },
+    "14.down_proj": {
+      "norm_mean": 32.391685485839844,
+      "norm_max": 135.30010986328125,
+      "norm_max_over_median": 4.459259986877441
+    },
+    "15.q_proj": {
+      "norm_mean": 134.87893676757812,
+      "norm_max": 3029.469482421875,
+      "norm_max_over_median": 25.731809616088867
+    },
+    "15.k_proj": {
+      "norm_mean": 134.87893676757812,
+      "norm_max": 3029.469482421875,
+      "norm_max_over_median": 25.731809616088867
+    },
+    "15.v_proj": {
+      "norm_mean": 134.87893676757812,
+      "norm_max": 3029.469482421875,
+      "norm_max_over_median": 25.731809616088867
+    },
+    "15.o_proj": {
+      "norm_mean": 81.94049835205078,
+      "norm_max": 380.0158996582031,
+      "norm_max_over_median": 5.679019927978516
+    },
+    "15.gate_proj": {
+      "norm_mean": 104.8499526977539,
+      "norm_max": 1412.4266357421875,
+      "norm_max_over_median": 15.08749771118164
+    },
+    "15.up_proj": {
+      "norm_mean": 104.8499526977539,
+      "norm_max": 1412.4266357421875,
+      "norm_max_over_median": 15.08749771118164
+    },
+    "15.down_proj": {
+      "norm_mean": 32.24666213989258,
+      "norm_max": 509.5218505859375,
+      "norm_max_over_median": 17.101581573486328
+    },
+    "16.q_proj": {
+      "norm_mean": 164.41506958007812,
+      "norm_max": 2487.1201171875,
+      "norm_max_over_median": 17.31951904296875
+    },
+    "16.k_proj": {
+      "norm_mean": 164.41506958007812,
+      "norm_max": 2487.1201171875,
+      "norm_max_over_median": 17.31951904296875
+    },
+    "16.v_proj": {
+      "norm_mean": 164.41506958007812,
+      "norm_max": 2487.1201171875,
+      "norm_max_over_median": 17.31951904296875
+    },
+    "16.o_proj": {
+      "norm_mean": 77.88699340820312,
+      "norm_max": 518.3189697265625,
+      "norm_max_over_median": 7.918224811553955
+    },
+    "16.gate_proj": {
+      "norm_mean": 112.74475860595703,
+      "norm_max": 1545.239501953125,
+      "norm_max_over_median": 15.756176948547363
+    },
+    "16.up_proj": {
+      "norm_mean": 112.74475860595703,
+      "norm_max": 1545.239501953125,
+      "norm_max_over_median": 15.756176948547363
+    },
+    "16.down_proj": {
+      "norm_mean": 35.33518600463867,
+      "norm_max": 232.173095703125,
+      "norm_max_over_median": 7.284998416900635
+    },
+    "17.q_proj": {
+      "norm_mean": 169.1451873779297,
+      "norm_max": 2724.978759765625,
+      "norm_max_over_median": 18.58414649963379
+    },
+    "17.k_proj": {
+      "norm_mean": 169.1451873779297,
+      "norm_max": 2724.978759765625,
+      "norm_max_over_median": 18.58414649963379
+    },
+    "17.v_proj": {
+      "norm_mean": 169.1451873779297,
+      "norm_max": 2724.978759765625,
+      "norm_max_over_median": 18.58414649963379
+    },
+    "17.o_proj": {
+      "norm_mean": 68.59418487548828,
+      "norm_max": 460.3740539550781,
+      "norm_max_over_median": 7.844330787658691
+    },
+    "17.gate_proj": {
+      "norm_mean": 114.5760269165039,
+      "norm_max": 1693.56689453125,
+      "norm_max_over_median": 17.37718963623047
+    },
+    "17.up_proj": {
+      "norm_mean": 114.5760269165039,
+      "norm_max": 1693.56689453125,
+      "norm_max_over_median": 17.37718963623047
+    },
+    "17.down_proj": {
+      "norm_mean": 40.51210403442383,
+      "norm_max": 262.64471435546875,
+      "norm_max_over_median": 7.376043796539307
+    },
+    "18.q_proj": {
+      "norm_mean": 150.12435913085938,
+      "norm_max": 2821.474365234375,
+      "norm_max_over_median": 22.158252716064453
+    },
+    "18.k_proj": {
+      "norm_mean": 150.12435913085938,
+      "norm_max": 2821.474365234375,
+      "norm_max_over_median": 22.158252716064453
+    },
+    "18.v_proj": {
+      "norm_mean": 150.12435913085938,
+      "norm_max": 2821.474365234375,
+      "norm_max_over_median": 22.158252716064453
+    },
+    "18.o_proj": {
+      "norm_mean": 90.14482879638672,
+      "norm_max": 635.6483154296875,
+      "norm_max_over_median": 8.839436531066895
+    },
+    "18.gate_proj": {
+      "norm_mean": 119.1760025024414,
+      "norm_max": 1664.68310546875,
+      "norm_max_over_median": 16.751489639282227
+    },
+    "18.up_proj": {
+      "norm_mean": 119.1760025024414,
+      "norm_max": 1664.68310546875,
+      "norm_max_over_median": 16.751489639282227
+    },
+    "18.down_proj": {
+      "norm_mean": 45.36494827270508,
+      "norm_max": 557.4515380859375,
+      "norm_max_over_median": 13.990346908569336
+    },
+    "19.q_proj": {
+      "norm_mean": 180.3603973388672,
+      "norm_max": 3094.986083984375,
+      "norm_max_over_median": 21.17424964904785
+    },
+    "19.k_proj": {
+      "norm_mean": 180.3603973388672,
+      "norm_max": 3094.986083984375,
+      "norm_max_over_median": 21.17424964904785
+    },
+    "19.v_proj": {
+      "norm_mean": 180.3603973388672,
+      "norm_max": 3094.986083984375,
+      "norm_max_over_median": 21.17424964904785
+    },
+    "19.o_proj": {
+      "norm_mean": 82.4817123413086,
+      "norm_max": 458.97027587890625,
+      "norm_max_over_median": 7.233523368835449
+    },
+    "19.gate_proj": {
+      "norm_mean": 126.9673843383789,
+      "norm_max": 1905.476318359375,
+      "norm_max_over_median": 18.326507568359375
+    },
+    "19.up_proj": {
+      "norm_mean": 126.9673843383789,
+      "norm_max": 1905.476318359375,
+      "norm_max_over_median": 18.326507568359375
+    },
+    "19.down_proj": {
+      "norm_mean": 58.041744232177734,
+      "norm_max": 293.3869323730469,
+      "norm_max_over_median": 5.797104358673096
+    },
+    "20.q_proj": {
+      "norm_mean": 183.89930725097656,
+      "norm_max": 2837.991455078125,
+      "norm_max_over_median": 20.406410217285156
+    },
+    "20.k_proj": {
+      "norm_mean": 183.89930725097656,
+      "norm_max": 2837.991455078125,
+      "norm_max_over_median": 20.406410217285156
+    },
+    "20.v_proj": {
+      "norm_mean": 183.89930725097656,
+      "norm_max": 2837.991455078125,
+      "norm_max_over_median": 20.406410217285156
+    },
+    "20.o_proj": {
+      "norm_mean": 107.73662567138672,
+      "norm_max": 424.85870361328125,
+      "norm_max_over_median": 4.1945343017578125
+    },
+    "20.gate_proj": {
+      "norm_mean": 133.9651641845703,
+      "norm_max": 1841.045654296875,
+      "norm_max_over_median": 16.567419052124023
+    },
+    "20.up_proj": {
+      "norm_mean": 133.9651641845703,
+      "norm_max": 1841.045654296875,
+      "norm_max_over_median": 16.567419052124023
+    },
+    "20.down_proj": {
+      "norm_mean": 59.758182525634766,
+      "norm_max": 478.15533447265625,
+      "norm_max_over_median": 8.909195899963379
+    },
+    "21.q_proj": {
+      "norm_mean": 194.8250732421875,
+      "norm_max": 2832.449462890625,
+      "norm_max_over_median": 19.555217742919922
+    },
+    "21.k_proj": {
+      "norm_mean": 194.8250732421875,
+      "norm_max": 2832.449462890625,
+      "norm_max_over_median": 19.555217742919922
+    },
+    "21.v_proj": {
+      "norm_mean": 194.8250732421875,
+      "norm_max": 2832.449462890625,
+      "norm_max_over_median": 19.555217742919922
+    },
+    "21.o_proj": {
+      "norm_mean": 105.12126922607422,
+      "norm_max": 988.1309814453125,
+      "norm_max_over_median": 10.462966918945312
+    },
+    "21.gate_proj": {
+      "norm_mean": 156.39393615722656,
+      "norm_max": 2568.551025390625,
+      "norm_max_over_median": 19.9267520904541
+    },
+    "21.up_proj": {
+      "norm_mean": 156.39393615722656,
+      "norm_max": 2568.551025390625,
+      "norm_max_over_median": 19.9267520904541
+    },
+    "21.down_proj": {
+      "norm_mean": 75.1819076538086,
+      "norm_max": 609.020263671875,
+      "norm_max_over_median": 9.365692138671875
+    },
+    "22.q_proj": {
+      "norm_mean": 171.78334045410156,
+      "norm_max": 2534.969970703125,
+      "norm_max_over_median": 20.963661193847656
+    },
+    "22.k_proj": {
+      "norm_mean": 171.78334045410156,
+      "norm_max": 2534.969970703125,
+      "norm_max_over_median": 20.963661193847656
+    },
+    "22.v_proj": {
+      "norm_mean": 171.78334045410156,
+      "norm_max": 2534.969970703125,
+      "norm_max_over_median": 20.963661193847656
+    },
+    "22.o_proj": {
+      "norm_mean": 87.35919189453125,
+      "norm_max": 492.4129333496094,
+      "norm_max_over_median": 6.006854057312012
+    },
+    "22.gate_proj": {
+      "norm_mean": 169.41061401367188,
+      "norm_max": 2979.736572265625,
+      "norm_max_over_median": 21.69901466369629
+    },
+    "22.up_proj": {
+      "norm_mean": 169.41061401367188,
+      "norm_max": 2979.736572265625,
+      "norm_max_over_median": 21.69901466369629
+    },
+    "22.down_proj": {
+      "norm_mean": 87.69943237304688,
+      "norm_max": 694.6599731445312,
+      "norm_max_over_median": 9.050247192382812
+    },
+    "23.q_proj": {
+      "norm_mean": 196.9150390625,
+      "norm_max": 2916.463134765625,
+      "norm_max_over_median": 23.074312210083008
+    },
+    "23.k_proj": {
+      "norm_mean": 196.9150390625,
+      "norm_max": 2916.463134765625,
+      "norm_max_over_median": 23.074312210083008
+    },
+    "23.v_proj": {
+      "norm_mean": 196.9150390625,
+      "norm_max": 2916.463134765625,
+      "norm_max_over_median": 23.074312210083008
+    },
+    "23.o_proj": {
+      "norm_mean": 85.2650375366211,
+      "norm_max": 1537.00537109375,
+      "norm_max_over_median": 21.45469093322754
+    },
+    "23.gate_proj": {
+      "norm_mean": 178.45994567871094,
+      "norm_max": 3646.290283203125,
+      "norm_max_over_median": 24.80668067932129
+    },
+    "23.up_proj": {
+      "norm_mean": 178.45994567871094,
+      "norm_max": 3646.290283203125,
+      "norm_max_over_median": 24.80668067932129
+    },
+    "23.down_proj": {
+      "norm_mean": 94.99049377441406,
+      "norm_max": 746.0469360351562,
+      "norm_max_over_median": 8.93005084991455
+    },
+    "24.q_proj": {
+      "norm_mean": 194.45127868652344,
+      "norm_max": 2429.622802734375,
+      "norm_max_over_median": 19.200990676879883
+    },
+    "24.k_proj": {
+      "norm_mean": 194.45127868652344,
+      "norm_max": 2429.622802734375,
+      "norm_max_over_median": 19.200990676879883
+    },
+    "24.v_proj": {
+      "norm_mean": 194.45127868652344,
+      "norm_max": 2429.622802734375,
+      "norm_max_over_median": 19.200990676879883
+    },
+    "24.o_proj": {
+      "norm_mean": 104.32868194580078,
+      "norm_max": 1206.892822265625,
+      "norm_max_over_median": 13.281102180480957
+    },
+    "24.gate_proj": {
+      "norm_mean": 187.52618408203125,
+      "norm_max": 3935.669921875,
+      "norm_max_over_median": 24.84874725341797
+    },
+    "24.up_proj": {
+      "norm_mean": 187.52618408203125,
+      "norm_max": 3935.669921875,
+      "norm_max_over_median": 24.84874725341797
+    },
+    "24.down_proj": {
+      "norm_mean": 103.64994049072266,
+      "norm_max": 3032.18408203125,
+      "norm_max_over_median": 32.954288482666016
+    },
+    "25.q_proj": {
+      "norm_mean": 190.3936004638672,
+      "norm_max": 2520.5849609375,
+      "norm_max_over_median": 23.580543518066406
+    },
+    "25.k_proj": {
+      "norm_mean": 190.3936004638672,
+      "norm_max": 2520.5849609375,
+      "norm_max_over_median": 23.580543518066406
+    },
+    "25.v_proj": {
+      "norm_mean": 190.3936004638672,
+      "norm_max": 2520.5849609375,
+      "norm_max_over_median": 23.580543518066406
+    },
+    "25.o_proj": {
+      "norm_mean": 110.02511596679688,
+      "norm_max": 1747.28271484375,
+      "norm_max_over_median": 19.567869186401367
+    },
+    "25.gate_proj": {
+      "norm_mean": 191.3874969482422,
+      "norm_max": 3642.21826171875,
+      "norm_max_over_median": 22.433414459228516
+    },
+    "25.up_proj": {
+      "norm_mean": 191.3874969482422,
+      "norm_max": 3642.21826171875,
+      "norm_max_over_median": 22.433414459228516
+    },
+    "25.down_proj": {
+      "norm_mean": 116.35838317871094,
+      "norm_max": 2231.306640625,
+      "norm_max_over_median": 21.694799423217773
+    },
+    "26.q_proj": {
+      "norm_mean": 168.82627868652344,
+      "norm_max": 2035.13623046875,
+      "norm_max_over_median": 23.983171463012695
+    },
+    "26.k_proj": {
+      "norm_mean": 168.82627868652344,
+      "norm_max": 2035.13623046875,
+      "norm_max_over_median": 23.983171463012695
+    },
+    "26.v_proj": {
+      "norm_mean": 168.82627868652344,
+      "norm_max": 2035.13623046875,
+      "norm_max_over_median": 23.983171463012695
+    },
+    "26.o_proj": {
+      "norm_mean": 113.49723052978516,
+      "norm_max": 1693.6531982421875,
+      "norm_max_over_median": 17.204561233520508
+    },
+    "26.gate_proj": {
+      "norm_mean": 191.96192932128906,
+      "norm_max": 3435.415283203125,
+      "norm_max_over_median": 21.56633186340332
+    },
+    "26.up_proj": {
+      "norm_mean": 191.96192932128906,
+      "norm_max": 3435.415283203125,
+      "norm_max_over_median": 21.56633186340332
+    },
+    "26.down_proj": {
+      "norm_mean": 151.13238525390625,
+      "norm_max": 52874.4140625,
+      "norm_max_over_median": 445.2049865722656
+    },
+    "27.q_proj": {
+      "norm_mean": 169.28189086914062,
+      "norm_max": 2280.724365234375,
+      "norm_max_over_median": 27.024526596069336
+    },
+    "27.k_proj": {
+      "norm_mean": 169.28189086914062,
+      "norm_max": 2280.724365234375,
+      "norm_max_over_median": 27.024526596069336
+    },
+    "27.v_proj": {
+      "norm_mean": 169.28189086914062,
+      "norm_max": 2280.724365234375,
+      "norm_max_over_median": 27.024526596069336
+    },
+    "27.o_proj": {
+      "norm_mean": 190.9907684326172,
+      "norm_max": 2150.14111328125,
+      "norm_max_over_median": 13.75437068939209
+    },
+    "27.gate_proj": {
+      "norm_mean": 228.3141632080078,
+      "norm_max": 6979.4384765625,
+      "norm_max_over_median": 37.99423599243164
+    },
+    "27.up_proj": {
+      "norm_mean": 228.3141632080078,
+      "norm_max": 6979.4384765625,
+      "norm_max_over_median": 37.99423599243164
+    },
+    "27.down_proj": {
+      "norm_mean": 188.67742919921875,
+      "norm_max": 12239.3369140625,
+      "norm_max_over_median": 95.47655487060547
+    }
+  }
+}

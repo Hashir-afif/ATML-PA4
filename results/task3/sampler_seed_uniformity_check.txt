@@ -1,0 +1,12 @@
+gamma2 seed 1000 24.7 0.537
+gamma2 seed 1001 20.9 0.746
+gamma2 seed 1002 29.2 0.3
+gamma2 seed 1003 25.1 0.513
+gamma2 seed 1004 35.3 0.104
+gamma2 seed 1005 27.3 0.392
+gamma2 seed 1006 28.9 0.315
+gamma2 seed 1007 18.6 0.853
+gamma2 seed 1008 25.8 0.474
+gamma2 seed 1009 23.0 0.636
+pvals [0.104, 0.3, 0.315, 0.392, 0.474, 0.513, 0.537, 0.636, 0.746, 0.853]
+KS uniform KstestResult(statistic=np.float64(0.19991376939838304), pvalue=np.float64(0.7491617577593231), statistic_location=np.float64(0.29991376939838305), statistic_sign=np.int8(-1))

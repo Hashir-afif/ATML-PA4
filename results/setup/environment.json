@@ -1,0 +1,21 @@
+{
+  "python": "3.12.13",
+  "platform": "win32",
+  "git_commit": null,
+  "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.1",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "huggingface_hub": "0.36.2",
+  "cuda_available": true,
+  "gpu_total_gb": 7.99560546875,
+  "gpu_capability": "8.9",
+  "sdpa_flash_available": false,
+  "sdpa_flash_enabled": true,
+  "sdpa_mem_efficient_enabled": true,
+  "sdpa_math_enabled": true,
+  "disk_free_gb": 493.55341720581055,
+  "data_repo_present": true
+}

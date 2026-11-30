@@ -1,0 +1,89 @@
+{
+  "task1": {
+    "calibration_vs_development": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 32,
+      "shared_13grams_total": 0
+    },
+    "calibration_vs_wikitext2": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 437,
+      "shared_13grams_total": 0
+    },
+    "calibration_vs_c4_val": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 177,
+      "shared_13grams_total": 0
+    },
+    "calibration_vs_hellaswag": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 2000,
+      "shared_13grams_total": 0
+    },
+    "development_vs_wikitext2": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 437,
+      "shared_13grams_total": 0
+    },
+    "development_vs_c4_val": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 177,
+      "shared_13grams_total": 0
+    },
+    "development_vs_hellaswag": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 2000,
+      "shared_13grams_total": 0
+    },
+    "wikitext2_vs_c4_val": {
+      "exact_sequence_matches": 0,
+      "eval_items_with_shared_13gram": 0,
+      "n_eval_items": 177,
+      "shared_13grams_total": 0
+    },
+    "row_ids": {
+      "calibration_dev_shared_c4_rows": 0
+    }
+  },
+  "task2b_mqar": {
+    "train_cached_streams": 12,
+    "train_vs_test": 0,
+    "train_vs_development": 0,
+    "development_vs_test": 0
+  },
+  "task2c": {
+    "development_prompts_used": 0,
+    "note": "retention parameters (8 sinks, 64 recent, shared ranking) are fixed by the manual/config; no development prompts were used, so no dev/final overlap is possible"
+  },
+  "task3": {
+    "gsm8k_train_vs_test": {
+      "exact_normalised_matches": 0,
+      "eval_items_with_shared_8gram": 0,
+      "n_eval_items": 60
+    },
+    "short_train_vs_test": {
+      "exact_normalised_matches": 0,
+      "eval_items_with_shared_8gram": 10,
+      "n_eval_items": 60
+    },
+    "gsm8k_train_vs_short_test": {
+      "exact_normalised_matches": 0,
+      "eval_items_with_shared_8gram": 0,
+      "n_eval_items": 60
+    },
+    "teacher_pool_sources_all_training_ids": true,
+    "bank_prompts_vs_training_prompts": {
+      "exact_normalised_matches": 0,
+      "eval_items_with_shared_8gram": 10,
+      "n_eval_items": 120
+    }
+  },
+  "exact_overlap_flags": []
+}

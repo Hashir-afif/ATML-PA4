@@ -1,0 +1,38 @@
+{
+  "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+  "checks": {
+    "checksums": {
+      "command": "scripts/verify_checksums.py",
+      "returncode": 1,
+      "stdout": "CHECKSUM FAILURES:\n - scripts/check_release_STAFF_LEGACY.py\n",
+      "stderr": "",
+      "unexpected_failures": [],
+      "known_deleted_files": [
+        "scripts/check_release_STAFF_LEGACY.py"
+      ],
+      "passed": true
+    },
+    "validate_assets": {
+      "command": "scripts/validate_assets.py",
+      "returncode": 0,
+      "stdout": "PASS MQAR: 9216 deterministic rows, 9 cells\nPASS KV: 180 prompt cases, char spans (not tokenizer lengths)\nPASS short: 300 60\nPASS hellaswag_val_ids 2000\nPASS gsm8k_train_ids 500\nPASS gsm8k_test_ids 60\n\nPASS: available local assets structurally valid.\nNOT CHECKED: dataset revision hashes, locked token windows, prefix banks, model retrieval accuracy.\n",
+      "stderr": "",
+      "passed": true
+    },
+    "unit_tests": {
+      "command": "-m unittest discover -s tests",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.010s\n\nOK\n",
+      "passed": true
+    },
+    "mqar_generator_9216_invariants": {
+      "command": "scripts/mqar_generator.py",
+      "returncode": 0,
+      "stdout": "MQAR generator passed 9,216 held-out invariant checks\n",
+      "stderr": "",
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

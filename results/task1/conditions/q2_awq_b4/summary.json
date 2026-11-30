@@ -1,0 +1,169 @@
+{
+  "condition": "q2_awq_b4",
+  "model": {
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "sdpa": {
+    "flash_available": false,
+    "flash_enabled": true,
+    "mem_efficient_enabled": true,
+    "math_enabled": true,
+    "cudnn_enabled": true
+  },
+  "storage": {
+    "params": {
+      "unique_params": 1543714304,
+      "eligible_params": 1310195712,
+      "other_params": 233518592,
+      "tied_embeddings": true,
+      "named_params_with_duplicates": 1777088000
+    },
+    "eligible_nonzeros": 1103423721,
+    "eligible_nonzero_fraction": 0.8421823632101767,
+    "fp16_dense_bytes": 3087428608,
+    "other_fp16_bytes": 467037184,
+    "eligible_bytes": 680773632,
+    "eligible_breakdown": {
+      "payload": 655097856,
+      "metadata": 25589760,
+      "awq_scales": 86016
+    },
+    "total_bytes": 1147810816,
+    "nominal_bits_per_eligible_weight": 4.0,
+    "weighted_bits_per_eligible_weight": 4.0,
+    "effective_bits_incl_metadata": 4.156775210084033
+  },
+  "method": "awq",
+  "quantizer": {
+    "group_size": 128,
+    "scheme": "asymmetric",
+    "rounding": "round_half_to_even",
+    "scale_rule": "(w_max - w_min) / (2^b - 1)",
+    "zero_point": "round(-w_min / s), clamped to [0, 2^b - 1]",
+    "metadata_dtype": "float16",
+    "packing": "little-endian bitstream, byte-aligned per tensor"
+  },
+  "awq_search_seconds": {
+    "4": 31.022829700028524
+  },
+  "awq_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "awq_equivalence_check": {
+    "max_abs_logit_diff": 0.1953125,
+    "mean_abs_logit_diff": 0.004754784516990185,
+    "argmax_agreement": 0.994140625,
+    "note": "full-precision (FP16-stored) rescaling only; residual differences are FP16 rounding of folded weights"
+  },
+  "quantize_seconds_incl_diagnostics": 4.099336699815467,
+  "total_compression_seconds": 38.437154799932614,
+  "calib_rel_output_error_mean": 0.007039656897065971,
+  "calib_rel_output_error_numel_weighted": 0.0067265745947508665,
+  "execution": "fake-quantized FP16 weights, dense FP16 kernels (no low-bit kernel)",
+  "ppl_wikitext2": {
+    "N_scored_tokens": 50000,
+    "n_windows": 437,
+    "mean_nll": 2.874408677978516,
+    "ppl": 17.714945786178998
+  },
+  "ppl_c4_val": {
+    "N_scored_tokens": 50000,
+    "n_windows": 177,
+    "mean_nll": 2.7686055698394774,
+    "ppl": 15.936396317267922
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.493,
+    "acc_norm": 0.681,
+    "task": "hellaswag (lm-eval-harness v1.0 preprocessing, zero-shot, target delimiter ' ')",
+    "seconds": 176.8852192000486,
+    "first512": {
+      "acc": 0.458984375,
+      "acc_norm": 0.583984375
+    }
+  },
+  "latency": {
+    "unit": "seconds",
+    "repetitions": 5,
+    "warmup": 2,
+    "execution": "dense FP16 kernels (zeros / fake-quantized weights are NOT accelerated)",
+    "prefill_512": {
+      "mean": 0.08097106004133821,
+      "std": 0.0012367913010732782,
+      "all": [
+        0.0807942000683397,
+        0.0803165000397712,
+        0.0800559998024255,
+        0.0833977002184838,
+        0.08029090007767081
+      ],
+      "peak_allocated_gb": 3.045440196990967
+    },
+    "prefill_2048": {
+      "mean": 0.5859914199914783,
+      "std": 0.00020094114505968212,
+      "all": [
+        0.5862234998494387,
+        0.585804499918595,
+        0.5862435000017285,
+        0.5857910001650453,
+        0.5858946000225842
+      ],
+      "peak_allocated_gb": 3.5257983207702637
+    },
+    "decode_64": {
+      "mean": 4.452649459987879,
+      "std": 0.19525893742011374,
+      "all": [
+        4.737462399993092,
+        4.617914099944755,
+        4.400772700086236,
+        4.26418639998883,
+        4.242911699926481
+      ],
+      "per_token_mean": 0.06957264781231061,
+      "peak_allocated_gb": 3.0536060333251953
+    }
+  },
+  "calib_rel_output_error_superseded": {
+    "mean": 0.19876662523328917,
+    "numel_weighted": 0.40145856822815157,
+    "reason": "up_proj error compared a deliberately row-rescaled (down_proj-folded) output to the original"
+  }
+}

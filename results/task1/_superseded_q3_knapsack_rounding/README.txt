@@ -1,0 +1,1 @@
+Superseded 2026-11-26: Q3 allocation computed with knapsack costs rounded up to 4 KiB, which made the uniform allocation infeasible and forced one block down (int4: block 5 -> 3 bits; int3: block 14 -> 2 bits). Evaluated quality kept for reference.

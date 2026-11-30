@@ -1,0 +1,94 @@
+# Task 1: Model compression (pruning and weight-only quantization). Manual §1 ("Dataset, Models, and Experimental
+# Setup", "Steps", "What to Watch For"). Every value cites its source; "implementation choice" marks our own
+# decisions; "DESIGN CHOICE" marks the sensitivity measures and allocation rules chosen for this study.
+seed: 6304                                   # manual, Shared Experimental Conventions (reference seed)
+
+model:
+  name: Qwen/Qwen2.5-1.5B                    # §1 Model: base checkpoint, not Instruct
+  revision_key: model_base                   # SHA from data/local_source_revisions.json (setup_data.py lock)
+  dtype: float16                             # §1 Model: "unchanged FP16 weights"
+  attn_implementation: sdpa                  # implementation choice; recorded per run (Shared conventions)
+  eligible_projections: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]  # §1 Model
+  excluded: [embeddings, norms, biases, lm_head]   # §1 Model: left uncompressed; tied params counted once
+
+data:                                        # supplied manifests (setup_data.py --public), used unchanged
+  calibration: external/atml-pa4-datasets/data/public_locked/c4_calibration_locked.jsonl.gz   # §1: 128 x 512
+  development: external/atml-pa4-datasets/data/public_locked/c4_development_locked.jsonl.gz   # §1: 32 x 512
+  wikitext2_windows: external/atml-pa4-datasets/data/public_locked/wikitext2_test_windows_locked.jsonl.gz  # 50,000
+  c4_val_windows: external/atml-pa4-datasets/data/public_locked/c4_validation_windows_locked.jsonl.gz      # 50,000
+  hellaswag: external/atml-pa4-datasets/data/public_locked/hellaswag_val_locked.jsonl.gz      # §1: 2,000 IDs
+  hellaswag_diagnostic_n: 512                # §1: first 512 IDs = paired diagnostic subset
+
+calibration:
+  sample_tokens: 2048                        # implementation choice: fixed (seed 6304) sample of the 65,536 calibration
+                                             # tokens kept per layer for layer-output error + AWQ search (RAM budget)
+  batch: 4                                   # implementation choice (memory only)
+
+evaluation:
+  window_tokens: 512                         # §1 Quality evaluation: nonoverlapping 512-token windows
+  exclude_first_token: true                  # §1: first token of each sequence not scored
+  hellaswag_full_conditions: [fp16, p1_magnitude_s50, p2_wanda_s50, p3_nonuniform_s50,
+                              q1_rtn_b4, q1_rtn_b3, q2_awq_b4, q2_awq_b3, q3_mixed_int4, q3_mixed_int3]  # §1
+  hellaswag_prompt_format: lm-eval-harness hellaswag preprocess   # §1: record exact task version + formatting
+  acc_norm: character_length                 # §1: lm-eval acc_norm; NOT token-count normalisation
+  ppl_batch_windows: 8                       # implementation choice (memory only; results independent of it)
+  hellaswag_batch_examples: 4                # implementation choice (memory only)
+
+resources:
+  prefill_lengths: [512, 2048]               # §1 Shared resources
+  decode_new_tokens: 64                      # §1 Shared resources
+  timing_repetitions: 5                      # §1: "at least five warmed-up timing repetitions"
+  warmup_repetitions: 2                      # implementation choice
+  sparse_storage_model: {mask_bits_per_eligible_weight: 1, bits_per_nonzero: 16, byte_align: true}  # §1
+
+pruning:
+  sparsities: [0.25, 0.50, 0.75]             # §1 Step 2/3 (P1, P2)
+  granularity: per_output_row                # §1 Step 2: per-output-row unstructured
+  structured_24: {sparsity: 0.50, pattern: "2:4", axis: input_channels}   # §1 Step 8
+  nonuniform:                                # §1 Step 4 (P3)
+    global_sparsities: [0.50, 0.75]
+    min_unit_sparsity: 0.10
+    max_unit_sparsity: 0.85
+    match: total_zeroed_eligible_weights     # §1 Step 4 / What to Watch For
+    # DESIGN CHOICE (fixed before any test access): unit = transformer block; sensitivity = OWL outlier ratio of
+    # Wanda scores (Yin et al. 2024); rule = s_l = s + lambda(1 - 2 r_l), exact-count shift/clip; lambda chosen by
+    # lowest NLL on the 32-sequence dev manifest. See task1_compression/sensitivity.py.
+    unit: block
+    sensitivity_measure: owl_outlier_ratio
+    owl_M: 5                                 # OWL paper default outlier threshold
+    allocation_rule: owl_linear
+    lambda_candidates: [0.04, 0.08, 0.12, 0.16, 0.20]   # fixed before test access; lambda=0 (=P2) logged, not selectable
+    selection_split: development             # §1 Calibration: allocation hyperparameters chosen on dev manifest only
+
+quantization:
+  bits: [8, 4, 3]                            # §1 Step 5/6 (Q1, Q2)
+  group_size: 128                            # §1 Step 5: along input columns
+  scheme: asymmetric                         # §1 quantizer formula (zero-point z)
+  rounding: round_half_to_even               # implementation choice (torch.round); fixed across Q1/Q2/Q3
+  scale_rule: "(w_max - w_min) / (2^b - 1)"  # §1 quantizer formula; no clipping search (implementation choice)
+  zero_point: "round(-w_min / s), clamped to [0, 2^b - 1]"   # implementation choice consistent with §1 formula
+  metadata_dtype: float16                    # implementation choice: FP16 scale + b-bit packed zero-point per group
+  padding: "pad input columns to a multiple of 128 (none needed for Qwen2.5-1.5B dims)"   # §1 Step 5: specify
+  packing: little-endian bitstream, byte-aligned per tensor   # §1 Step 5: specify packing method
+  awq:                                       # §1 Step 6 (Q2)
+    grid: [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]
+                                             # AWQ's n_grid=20 alpha grid (implementation choice, recorded)
+    objective: calibration output MSE per scaled group
+    fold_inverse_scales: where algebraically valid (RMSNorm->q/k/v, RMSNorm->gate/up, v->o, up->down)
+  mixed_precision:                           # §1 Step 7 (Q3)
+    allowed_bits: [2, 3, 4, 8]
+    budgets: [q2_awq_b4_packed_bytes, q2_awq_b3_packed_bytes]   # packed bytes incl. metadata + FP16 params
+    # DESIGN CHOICE (fixed before any test access): unit = transformer block; sensitivity = dev-NLL increase when
+    # only that block is AWQ-quantized at b; rule = exact knapsack minimising summed sensitivity under packed bytes.
+    unit: block
+    sensitivity_measure: isolated_block_dev_nll_increase
+    allocation_rule: knapsack_dp
+    knapsack_unit: gcd_of_costs              # exact DP (fixed 2026-11-26: a 4 KiB round-up unit made uniform infeasible)
+
+bootstrap:
+  resamples: 10000                           # implementation choice (manual fixes none for Task 1)
+  ci: 0.95                                   # §1 Required Evidence
+  perplexity_unit: whole_window              # §1: resample windows, recompute pooled NLL before exp
+
+paths:
+  results: results/task1

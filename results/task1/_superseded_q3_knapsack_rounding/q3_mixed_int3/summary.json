@@ -1,0 +1,197 @@
+{
+  "condition": "q3_mixed_int3",
+  "model": {
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_params": 1543714304
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "win32",
+    "git_commit": null,
+    "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "sdpa": {
+    "flash_available": false,
+    "flash_enabled": true,
+    "mem_efficient_enabled": true,
+    "math_enabled": true,
+    "cudnn_enabled": true
+  },
+  "storage": {
+    "params": {
+      "unique_params": 1543714304,
+      "eligible_params": 1310195712,
+      "other_params": 233518592,
+      "tied_embeddings": true,
+      "named_params_with_duplicates": 1777088000
+    },
+    "eligible_nonzeros": 867899938,
+    "eligible_nonzero_fraction": 0.662420072093779,
+    "fp16_dense_bytes": 3087428608,
+    "other_fp16_bytes": 467037184,
+    "eligible_bytes": 509824896,
+    "eligible_breakdown": {
+      "payload": 485474304,
+      "metadata": 24264576,
+      "awq_scales": 86016
+    },
+    "total_bytes": 976862080,
+    "nominal_bits_per_eligible_weight": 2.9642857142857144,
+    "weighted_bits_per_eligible_weight": 2.9642857142857144,
+    "effective_bits_incl_metadata": 3.112969406512605,
+    "within_budget": true
+  },
+  "method": "awq_mixed",
+  "quantizer": {
+    "group_size": 128,
+    "scheme": "asymmetric",
+    "rounding": "round_half_to_even",
+    "scale_rule": "(w_max - w_min) / (2^b - 1)",
+    "zero_point": "round(-w_min / s), clamped to [0, 2^b - 1]",
+    "metadata_dtype": "float16",
+    "packing": "little-endian bitstream, byte-aligned per tensor"
+  },
+  "allocation_file": "results/task1/sensitivity/bit_allocations.json",
+  "budget_bytes": 982756864,
+  "bits_by_block": {
+    "0": 3,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 3,
+    "12": 3,
+    "13": 3,
+    "14": 2,
+    "15": 3,
+    "16": 3,
+    "17": 3,
+    "18": 3,
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3,
+    "24": 3,
+    "25": 3,
+    "26": 3,
+    "27": 3
+  },
+  "awq_search_seconds": {
+    "2": 31.220440100179985,
+    "3": 31.39399900007993
+  },
+  "awq_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "quantize_seconds_incl_diagnostics": 4.713974799960852,
+  "total_compression_seconds": 4.744639500044286,
+  "calib_rel_output_error_mean": 0.037262340940473294,
+  "calib_rel_output_error_numel_weighted": 0.03627034042184722,
+  "execution": "fake-quantized FP16 weights, dense FP16 kernels (no low-bit kernel)",
+  "ppl_wikitext2": {
+    "N_scored_tokens": 50000,
+    "n_windows": 437,
+    "mean_nll": 3.293779478225708,
+    "ppl": 26.94450763420904
+  },
+  "ppl_c4_val": {
+    "N_scored_tokens": 50000,
+    "n_windows": 177,
+    "mean_nll": 3.1043142086791993,
+    "ppl": 22.29392475145114
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.4285,
+    "acc_norm": 0.5785,
+    "task": "hellaswag (lm-eval-harness v1.0 preprocessing, zero-shot, target delimiter ' ')",
+    "seconds": 174.4165248000063,
+    "first512": {
+      "acc": 0.388671875,
+      "acc_norm": 0.509765625
+    }
+  },
+  "latency": {
+    "unit": "seconds",
+    "repetitions": 5,
+    "warmup": 2,
+    "execution": "dense FP16 kernels (zeros / fake-quantized weights are NOT accelerated)",
+    "prefill_512": {
+      "mean": 0.08448337996378541,
+      "std": 0.0036252421587331255,
+      "all": [
+        0.08214369998313487,
+        0.09154989989474416,
+        0.08282110001891851,
+        0.08175879996269941,
+        0.0841433999594301
+      ],
+      "peak_allocated_gb": 3.045440196990967
+    },
+    "prefill_2048": {
+      "mean": 0.5864983199629933,
+      "std": 0.0008957165604949063,
+      "all": [
+        0.5881213000975549,
+        0.5859303998295218,
+        0.5860349000431597,
+        0.5867792000062764,
+        0.5856257998384535
+      ],
+      "peak_allocated_gb": 3.5257983207702637
+    },
+    "decode_64": {
+      "mean": 4.736571640102193,
+      "std": 0.07707388545241886,
+      "all": [
+        4.75782490009442,
+        4.597853900166228,
+        4.81391610018909,
+        4.716502900002524,
+        4.796760400058702
+      ],
+      "per_token_mean": 0.07400893187659677,
+      "peak_allocated_gb": 3.0536060333251953
+    }
+  },
+  "calib_rel_output_error_superseded": {
+    "mean": 0.19992735672074521,
+    "numel_weighted": 0.37116890232240707,
+    "reason": "up_proj error compared a deliberately row-rescaled (down_proj-folded) output to the original"
+  }
+}

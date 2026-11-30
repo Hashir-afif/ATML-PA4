@@ -1,0 +1,30 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# course data repository: cloned separately at a pinned commit (README §2); its generated data is never committed
+external/
+
+# large or downloaded artifacts (never commit raw datasets, public weights or checkpoints)
+checkpoints/
+results/task3/banks/*.jsonl.gz
+results/task2/partB/cache/
+*_smoke/
+
+# run-time bookkeeping and the working semi-report (not submission material)
+results/_overnight/
+results/report.md
+results/semi_report_*.md
+
+# report drafting (kept local)
+report/
+*.tmp
+*.part
+
+# course manual (not code)
+ATML_PA4*.pdf
+
+# assistant configuration and personal notes (not code or results)
+CLAUDE.md
+.claude/

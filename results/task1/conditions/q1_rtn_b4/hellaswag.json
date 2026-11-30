@@ -1,0 +1,11 @@
+{
+  "n": 2000,
+  "acc": 0.489,
+  "acc_norm": 0.67,
+  "task": "hellaswag (lm-eval-harness v1.0 preprocessing, zero-shot, target delimiter ' ')",
+  "seconds": 159.72118730004877,
+  "first512": {
+    "acc": 0.44921875,
+    "acc_norm": 0.578125
+  }
+}

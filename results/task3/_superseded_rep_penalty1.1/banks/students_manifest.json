@@ -1,0 +1,14 @@
+{
+  "banks": {
+    "student_off_s6304": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\results\\task3\\banks\\student_off_s6304.jsonl.gz",
+    "student_off_s6305": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\results\\task3\\banks\\student_off_s6305.jsonl.gz",
+    "student_on_s6304": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\results\\task3\\banks\\student_on_s6304.jsonl.gz",
+    "student_on_s6305": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\results\\task3\\banks\\student_on_s6305.jsonl.gz"
+  },
+  "producing_checkpoints": {
+    "off_s6304": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\checkpoints\\task3\\merged\\off_s6304",
+    "off_s6305": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\checkpoints\\task3\\merged\\off_s6305",
+    "on_s6304": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\checkpoints\\task3\\merged\\on_s6304",
+    "on_s6305": "C:\\Users\\afifh\\Desktop\\ATML\\PA4\\checkpoints\\task3\\merged\\on_s6305"
+  }
+}

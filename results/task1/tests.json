@@ -1,0 +1,64 @@
+{
+  "all_passed": true,
+  "checks": {
+    "eligible_count": {
+      "value": 196,
+      "expected": 196,
+      "pass": true
+    },
+    "eligible_excludes_biases_norms_embeddings": {
+      "pass": true,
+      "biases_seen": []
+    },
+    "tied_weights": {
+      "tied": true,
+      "config_tie": true,
+      "unique_params": 1543714304,
+      "with_duplicates": 1777088000,
+      "pass": true
+    },
+    "quant_b2": {
+      "roundtrip_exact": true,
+      "max_rel_err": 0.1944444477558136,
+      "packed_payload_bytes": 589824,
+      "formula_payload": 589824,
+      "packed_meta_bytes": 41472,
+      "formula_meta": 41472,
+      "pass": true
+    },
+    "quant_b3": {
+      "roundtrip_exact": true,
+      "max_rel_err": 0.08958332985639572,
+      "packed_payload_bytes": 884736,
+      "formula_payload": 884736,
+      "packed_meta_bytes": 43776,
+      "formula_meta": 43776,
+      "pass": true
+    },
+    "quant_b4": {
+      "roundtrip_exact": true,
+      "max_rel_err": 0.04084201529622078,
+      "packed_payload_bytes": 1179648,
+      "formula_payload": 1179648,
+      "packed_meta_bytes": 46080,
+      "formula_meta": 46080,
+      "pass": true
+    },
+    "quant_b8": {
+      "roundtrip_exact": true,
+      "max_rel_err": 0.0024739583022892475,
+      "packed_payload_bytes": 2359296,
+      "formula_payload": 2359296,
+      "packed_meta_bytes": 55296,
+      "formula_meta": 55296,
+      "pass": true
+    },
+    "prune_masks": {
+      "uniform_exact": true,
+      "varying_exact": true,
+      "2of4_exact": true,
+      "keeps_largest_per_row": true,
+      "pass": true
+    }
+  }
+}
